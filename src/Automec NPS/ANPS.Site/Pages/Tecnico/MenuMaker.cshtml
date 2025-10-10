@@ -1,0 +1,142 @@
+﻿@page
+@model ANPS.Site.Pages.Tecnico.MenuMakerModel
+@{
+    Layout = "/pages/Shared/_Layout.cshtml";
+}
+
+@section scripts {
+    <bundle name="Menu Maker" />
+}
+@section modals {
+
+    <modal-win class="modal fade" id="ModalUpload" data-bs-backdrop="static" tabindex="-1" style="display:none">
+        <div class="modal-dialog modal-dialog-centered  modal-dialog-scrollable modal-xl">
+
+            <div class="modal-content rounded">
+
+
+                <div class="m-3">
+
+                    <textarea class="form-control" id="txtImportJson" rows="10" placeholder="Cole o json do menu aqui"></textarea>
+                    <div class="mt-3 text-end">
+
+                        <button class="btn btn-sm btn-primary ladda-button js-spin-button js-btn-import" data-style="zoom-in" type="button">
+                            <span class="ladda-label">
+                                <span class="ladda-labbel">
+                                    <i class="fa fa-upload me-2"></i>Importar
+                                </span>
+                            </span>
+                            <span class="ladda-spinner"></span>
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </modal-win>
+}
+<div class="card">
+
+    <div class="tree-panels">
+        <div class="tree-container">
+            <table id="TreeView" class="table">
+                <colgroup>
+                    <col class="grid-col-titulo" />
+                    <col class="grid-col-link" />
+                    <col class="grid-col-icone" />
+                    <col class="grid-col-permissoes" />
+                    <col class="grid-col-nivel" />
+                    <col class="grid-col-ig" />
+                </colgroup>
+                <thead>
+                    <tr>
+                        <th>Titulo</th>
+                        <th>Link</th>
+                        <th>Ícone</th>
+                        <th>Permissões</th>
+                        <th>Nível</th>
+                        <th title="Ínicio de Grupo">I.G.</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td></td>
+                        <td>
+                            <input type="text" class="form-control" />
+                        </td>
+                        <td>
+                            <input type="text" class="form-control" />
+                        </td>
+                        <td>
+                            <input type="text" class="js-token form-control" />
+                        </td>
+                        <td>
+                            <webcontrol webcontrol="@Model.ComboClasse" />
+                        </td>
+                        <td>
+                            <input type="checkbox" class="form-check" value="" />
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="form">
+            <div class="card ms-3 mb-0">
+                <div class="card-header">
+                    <h6 class="hstack gap-2 mb-0">
+                        <i class="ph-gear"></i>
+                        Dados do Menu
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <inputform caption="Caption:" />
+                    <inputform caption="Link:" />
+                    <inputform caption="Ícone:" />
+                    <inputform caption="Permissões:" id="txtPermissoes" />
+                    <inputform caption="Permissões:" id="txtEscopo" />
+                    <inputform caption="Ínicio de Grupo:" />
+                </div>
+                <div class="card-footer d-sm-flex justify-content-sm-between">
+                    <ul class="list-inline mb-0">
+                        <li class="list-inline-item"><i class="fa-solid fa-plus"></i></li>
+                        <li class="list-inline-item"><i class="fa-solid fa-down"></i></li>
+                        <li class="list-inline-item"><i class="fa-solid fa-right"></i></li>
+                    </ul>
+
+                    <ul class="list-inline mb-0 mt-2 mt-sm-0">
+                        <li class="list-inline-item"><a href="#">Download</a></li>
+                        <li class="list-inline-item"><a href="#">Upload</a></li>
+                        <li class="list-inline-item"><a href="#">Generate</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card-footer hstack gap-3 justify-content-between">
+        <div>
+            <button class="ladda-button btn js-spin-button btn-primary js-btn-add-menu" data-posicao="after" id="btnAddMenu" data-style="zoom-in">
+                <i class="fa fa-down me-2"></i>
+                Adicionar Menu
+            </button>
+            <button class="ladda-button btn btn-sm btn-primary js-spin-button js-btn-add-menu" id="btnAddSubMenu" data-posicao="child" data-style="zoom-in">
+                <i class="fa fa-right me-2"></i>
+                Adicionar Menu
+            </button>
+        </div>
+        <div>
+            <button class="ladda-button btn js-spin-button btn-success" id="btnImport" data-style="zoom-in">
+                <i class="fa fa-upload"></i>
+            </button>
+            <button class="ladda-button btn btn-sm btn-success js-spin-button" id="btnExport" data-style="zoom-in">
+                <i class="fa fa-download me-2"></i>
+                Exportar Menu
+            </button>
+        </div>
+    </div>
+
+
+</div>

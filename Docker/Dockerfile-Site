@@ -1,0 +1,97 @@
+﻿# Montagem docker build --no-cache -f Dockerfile-API --build-context nuget_ctx="D:\pnukee-nugets" -t docker.pkg.github.com/eleisonchr/automec-nps/anps-site:1.0.0.0 ../
+# Login: docker login ghcr.io -u eleisonchr@gmail.com 
+# Push GH: docker push ghcr.io/eleisonchr/automec-nps/anps.site:1.0.0.0
+# Run Win: docker run -d --name "confiometro-bko-site" -p 5250:5250 -v "E:\Temp\Logs:/APPNet/Logs" -v "E:\Temp\Configs:/APPNet/Configs" ghcr.io/eleisonchr/automec-nps/anps.site:1.0.0.0
+# Run Lnx: docker run -d --name "confiometro-bko-site" -p 5250:5250 --add-host=host.docker.internal:host-gateway -v "/docker-data/automec-nps/Logs:/APPNet/Logs" -v "/docker-data/automec-nps/Configs:/APPNet/Configs" ghcr.io/eleisonchr/automec-nps/anps.site:1.0.0.0
+# See https://aka.ms/customizecontainer to learn how to customize your debug container and how Visual Studio uses this Dockerfile to build your images for faster debugging.
+# This stage is used when running from VS in fast mode (Default for Debug configuration)
+FROM mcr.microsoft.com/dotnet/aspnet:9.0 AS base
+
+#Configura a Localization PTBR
+RUN apt-get update \
+    && apt-get install --reinstall -y locales \
+    && sed -i 's/# pt_BR.UTF-8 UTF-8/pt_BR.UTF-8 UTF-8/' /etc/locale.gen \
+    && locale-gen pt_BR.UTF-8 \
+    && rm -rf /var/lib/apt/lists/* \
+    && localedef -i pt_BR -c -f UTF-8 -A /usr/share/locale/locale.alias pt_BR.UTF-8 \
+    && ln -sf /usr/share/zoneinfo/America/Sao_Paulo /etc/localtime \
+    && echo "America/Sao_Paulo" > /etc/timezone
+
+ENV LANG=pt_BR.UTF-8
+ENV LANGUAGE=pt_BR
+ENV LC_ALL=pt_BR.UTF-8
+
+ENV DOTNET_SYSTEM_CONSOLE_ALLOW_ANSI_COLOR_REDIRECTION=1
+ENV DOTNET_SYSTEM_CONSOLE_OUTPUT_ENCODING=UTF-8
+
+USER 1000
+EXPOSE 5250/tcp
+WORKDIR /APPNet
+
+# Este estágio build
+FROM mcr.microsoft.com/dotnet/sdk:9.0 AS build
+ARG BUILD_CONFIGURATION=Release
+WORKDIR /net-src
+
+COPY --from=nuget_ctx . /net-src/nuget/
+
+COPY src ./src
+COPY Dependencias ./Dependencias
+
+RUN apt-get update && apt-get install -y dos2unix file
+
+RUN echo "Aplicando a conversão de encodings de arquivo...";
+
+RUN find ./src -name '*.cs' -type f -exec bash -c '\
+  for file; do \
+    encoding=$(file -bi "$file" | sed "s/.*charset=//"); \
+    if [ "$encoding" = "unknown-8bit" ] || [ "$encoding" = "iso-8859-1" ] || [ "$encoding" = "iso-8859-2" ] || [ "$encoding" = "windows-1252" ]; then \
+      echo "Convertendo $file do WINDOWS-1252 para UTF-8..."; \
+      iconv -f WINDOWS-1252 -t UTF-8 "$file" -o "$file.utf8" && mv "$file.utf8" "$file"; \
+    fi; \
+    dos2unix "$file" > /dev/null; \
+  done \
+' _ {} +
+
+RUN dotnet nuget add source "file:///net-src/nuget" --name LocalFeed
+RUN dotnet restore "./src/Automec NPS/ANPS.Site/ANPS.Site.csproj"
+RUN dotnet build "./src/Automec NPS/ANPS.Site/ANPS.Site.csproj" -c $BUILD_CONFIGURATION -o /bin/build \
+&& rm -rf /net-src/nuget
+
+ COPY ["../src/Automec NPS/ANPS.Site/Assets", "/bin/build/assets"]
+
+# instala rename e converte tudo para lowercase
+RUN apt-get update && apt-get install -y rename && \
+     find /bin/build/assets -depth -exec rename 's/(.*)\/([^\/]*)/$1\/\L$2/' {} \;
+
+# Este estágio publicação
+FROM build AS publish
+ARG BUILD_CONFIGURATION=Release
+
+RUN dotnet publish "./src/Automec NPS/ANPS.Site/ANPS.Site.csproj" -c $BUILD_CONFIGURATION -o /bin/publish /p:UseAppHost=false
+ENV DOTNET_CLI_TELEMETRY_OPTOUT=true
+
+# Estágio final
+FROM base AS final
+WORKDIR /APPNet
+
+USER root
+
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends curl ca-certificates && \
+    rm -rf /var/lib/apt/lists/*
+
+RUN mkdir /APPNet/assets
+COPY --from=build /bin/build/assets /APPNet/assets
+
+RUN mkdir /APPNet/Configs
+RUN mkdir /APPNet/Logs
+RUN mkdir /APPNet/Certificados
+
+RUN chown -R 1000:0 /APPNet/Configs && chmod -R 775 /APPNet/Configs
+RUN chown -R 1000:0 /APPNet/Logs && chmod -R 775 /APPNet/Logs
+RUN chown -R 1000:0 /APPNet/Certificados && chmod -R 775 /APPNet/Certificados
+
+USER 1000
+COPY --from=publish /bin/publish .
+ENTRYPOINT ["dotnet", "ANPS.Site.dll"]

@@ -1,0 +1,61 @@
+name: nps
+services:
+  preparar-pastas-nps:
+    image: alpine
+    container_name: preparar-pastas-nps
+    command: sh -c "/NetAPP/Logs /NetAPP/Configs /NetAPP/Certificados /NetAPP/Logs /NetAPP/Previews && chmod -R 777 /NetAPP"
+    volumes:
+      - /docker-data/am-nps:/APPNet
+    restart: "no" 
+
+  nps-disparador:
+    image: ghcr.io/eleisonchr/automec-nps/anps-disparador:1.0.0.0
+    container_name: am-nps-disparador
+    volumes:
+      - /docker-data/am-nps/Logs:/APPNet/Logs
+      - /docker-data/am-nps/Configs:/APPNet/Configs
+      - /docker-data/am-nps/Certificados:/APPNet/Certificados 
+    restart: unless-stopped
+    networks:
+      - am-nps-network
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  nps-api:
+    image: ghcr.io/eleisonchr/automec-nps/anps-api:1.0.0.0
+    container_name: am-nps-api
+    ports:
+      - "5200:5200"
+    volumes:
+      - /docker-data/am-nps/Logs:/APPNet/Logs
+      - /docker-data/am-nps/Configs:/APPNet/Configs
+      - /docker-data/am-nps/Certificados:/APPNet/Certificados
+      - /docker-data/am-nps/Previews:/APPNet/Previews
+    depends_on:
+      - preparar-pastas-nps     
+    restart: unless-stopped
+    networks:
+      - am-nps-network
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  nps-site:
+    image: ghcr.io/eleisonchr/automec-nps/anps-site:1.0.0.0
+    container_name: am-nps-site
+    ports:
+      - "5250:5250"
+    volumes:
+      - /docker-data/am-nps/Logs:/APPNet/Logs
+      - /docker-data/am-nps/Configs:/APPNet/Configs
+      - /docker-data/am-nps/Certificados:/APPNet/Certificados
+    depends_on:
+      - preparar-pastas-nps
+      - nps-api
+    restart: unless-stopped
+    networks:
+      - am-nps-network
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+networks:
+  am-nps-network:
+    driver: bridge

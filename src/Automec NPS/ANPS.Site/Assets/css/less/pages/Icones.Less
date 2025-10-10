@@ -1,0 +1,10 @@
+@icon-size: 26px;
+
+.icon(@row, @col, @offSetRow, @OffSetCol) {
+  display: inline-block;
+  width: @icon-size;
+  height: @icon-size;
+  background-image: url('/assets/images/sprites.svg');
+  background-repeat: no-repeat;
+  background-position: -((@col * @icon-size)+@OffSetCol) -((@row * @icon-size)+@offSetRow);
+}

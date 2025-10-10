@@ -1,0 +1,20 @@
+{
+	"folders":
+	[
+		{
+			"path": ".",
+		},
+		{
+			"path": "D:\\00 - Projetos\\Comercial\\AM-NPS\\src\\Automec NPS\\ANPS.Site\\Assets\\css\\pages"
+		},
+	],
+	"settings":
+	{
+		"less2css":
+		{
+			"autoCompile": true,
+			"minify": true,
+			"outputDir": "..\\pages",
+		},
+	},
+}

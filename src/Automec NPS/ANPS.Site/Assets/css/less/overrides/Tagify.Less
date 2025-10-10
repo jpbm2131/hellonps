@@ -1,0 +1,16 @@
+.tagify[disabled]:not(.tagify--mix):not(.tagify--select):not(.tagify--empty) .tagify__tag>div, .tagify[readonly]:not(.tagify--mix):not(.tagify--select):not(.tagify--empty) .tagify__tag>div {
+	&:before{
+		animation: none !important;	
+	}
+	pointer-events: none;
+}
+
+.tagify[disabled]{
+	pointer-events: none;
+}
+.tagify[disabled]:not(.tagify--mix):not(.tagify--select):not(.tagify--empty), .tagify[readonly]:not(.tagify--mix):not(.tagify--select):not(.tagify--empty) {
+	pointer-events: none;
+}
+.tagify>span{
+	min-height: 25px;
+}

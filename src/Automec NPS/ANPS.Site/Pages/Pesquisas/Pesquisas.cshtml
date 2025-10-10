@@ -1,0 +1,48 @@
+﻿@page
+@model ANPS.Site.Pages.Pesquisas.PesquisasModel
+@{
+    Layout = "/pages/Shared/_Layout.cshtml";
+}
+@section scripts {
+    <bundle name="Pesquisas" />
+}
+@section header {
+    <div class="page-header page-header-light shadow">
+
+
+        <div class="page-header-content d-flex">
+            <div class="page-title">
+                <h5 class="mb-0">@ViewData["title"]</h5>
+            </div>
+            <div class="my-auto ms-auto">
+                <a class="btn btn-primary btn-sm" href="/pesquisas/"><i class="fa-light fa-plus me-2"></i> Criar Pesquisa</a>
+            </div>
+
+        </div>
+
+    </div>
+}
+
+
+<div class="card main-card">
+
+    @if (Model.ContemPesquisa)
+    {
+
+        <webcontrol webcontrol="@Model.Grid" />
+    } else
+    {
+        <div class="card-body empty-info">
+
+
+
+            <h3>
+                <i class="fa-light fa-radar fa-3x d-block"></i>
+                <div>Não há pesquisas ainda!</div>
+            </h3>
+            <a href="/pesquisas/" class="btn btn-primary btn-lg">Criar Pesquisa</a>
+
+        </div>
+    }
+
+</div>

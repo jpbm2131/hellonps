@@ -1,0 +1,53 @@
+.tree-panels {
+    display: flex
+}
+
+    .tree-panels .tree-container {
+        flex-basis: 100%
+    }
+
+        .tree-panels .tree-container #TreeView {
+            --table-cell-padding-x: var(--spacer-1)
+        }
+
+            .tree-panels .tree-container #TreeView select {
+                min-width: 150px;
+                width: 100%
+            }
+
+            .tree-panels .tree-container #TreeView colgroup .grid-col-link {
+                width: 20%
+            }
+
+            .tree-panels .tree-container #TreeView colgroup .grid-col-icone {
+                width: 12%
+            }
+
+            .tree-panels .tree-container #TreeView colgroup .grid-col-permissoes {
+                width: 25%
+            }
+
+            .tree-panels .tree-container #TreeView colgroup .grid-col-nivel {
+                width: 5%
+            }
+
+            .tree-panels .tree-container #TreeView colgroup .grid-col-subs {
+                width: 15%
+            }
+
+            .tree-panels .tree-container #TreeView colgroup .grid-col-ig {
+                width: 3%
+            }
+
+            .tree-panels .tree-container #TreeView td:first-child {
+                text-align: left
+            }
+
+                .tree-panels .tree-container #TreeView td:first-child .fancytree-node span {
+                    margin-top: 0
+                }
+
+    .tree-panels .form {
+        flex-basis: 50%;
+        display: none
+    }

@@ -1,0 +1,671 @@
+﻿@page "/pesquisas/{PesquisaID:int?}"
+@model ANPS.Site.Pages.Pesquisas.PesquisaModel
+@{
+    Layout = "/pages/Shared/_Layout.cshtml";
+}
+@section scripts {
+    <bundle name="Pesquisa" />
+    <script type="application/json" id="EtapasJData">
+        @Html.Raw(Model.Dados?.Pesquisa.JsonEtapas.ToString())
+    </script>
+}
+@section modals {
+
+
+    <modal-win class="modal fade" id="MdlPreview" data-bs-backdrop="static" tabindex="-1" style="display:none">
+        <div class="modal-dialog modal-dialog-centered  modal-dialog-scrollable modal-xl">
+            <div class="modal-content rounded">
+
+                <div class="modal-header">
+                    <h5 class="modal-title">Pre-visualização da etapa</h5>
+                    <button class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body p-0 text-center">
+                    <!-- Conteudo -->
+                    <div class="view-sel-area">
+                        <div id="DeskView" class="btn btn-link view-btn preview-sel" data-iframe-class="">
+                            <i class="fa-light fa-tv me-2"></i> Ver como desktop
+                        </div>
+                        <div id="MobileView" class="btn btn-link view-btn" data-iframe-class="mobile">
+                            <i class="fa-light fa-mobile me-2"></i> Ver como mobile
+                        </div>
+                    </div>
+                    <iframe id="IFramePreview"></iframe>
+                </div>
+
+            </div>
+        </div>
+        <!-- Templates do Modal -->
+    </modal-win>
+
+}
+<div class="row mh-100">
+    <div class="col-3">
+        <div class="card mh-100">
+            <div class="card-header d-flex align-items-center">
+                <h6 class="mb-0">Dados da Pesquisa</h6>
+                <div class="ms-auto">
+                    <div class="hstack gap-2">
+                        <a href="#" class="text-body">
+                            <i class="fa-solid fa-palette d-none"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body" id="VForm">
+
+                <div class="mb-3">
+                    <label class="form-label">Nome:</label>
+                    <input type="text" class="form-control" id="txtNome" required placeholder="Nome / Título da pesquisa" value="@Model.Dados?.Pesquisa.Nome">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Descrição:</label>
+                    <textarea rows="3" cols="3" class="form-control" id="txtDescricao" required placeholder="Descreva o propósito desta pesquisa">@Model.Dados?.Pesquisa.Descricao</textarea>
+                </div>
+                <div class="form-check form-check-inline form-switch form-check-reverse mb-3">
+                    @{
+                        var Ativo = Model.Dados?.Pesquisa.Ativa ?? true;
+                        var AtivoChecked = Ativo ? "checked" : string.Empty;
+                        var LogoCls = "d-none";
+                        var LogoSrc = string.Empty;
+
+                        var LogoVisivel = (Model.Dados?.Pesquisa.LogoBase64 != null);
+                        if (LogoVisivel)
+                        {
+                            LogoCls = string.Empty;
+                            LogoSrc = Model.Dados.Pesquisa.LogoBase64;
+                        }
+                    }
+                    <input type="checkbox" class="form-check-input" id="chkAtivo" @AtivoChecked>
+                    <label class="form-check-label" for="chkAtivo">Ativo:</label>
+                </div>
+
+                <div class="mb-3">
+                    <div class="@LogoCls" id="ImgLogoWrap">
+                        <img src="@LogoSrc" alt="" id="LogoImg" />
+                    </div>
+                    <label class="form-label">Logo:</label>
+                    <input type="file" id="PesquisaLogo" class="form-control" accept="image/png, image/jpeg">
+                    <div class="form-text text-muted">Formatos aceitos: png, jpg - Dimensão ideal 300px x 300px (LxA)</div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Rodapé:</label>
+                    <input type="text" class="form-control" id="txtRodape" placeholder="Linha de rodapé (opcional)" value="@Model.Dados?.Pesquisa.TextoRodape">
+                </div>
+
+
+                @if (!Model.EhNovo)
+                {
+
+                    <hr />
+
+                    <table>
+                        <tr>
+                            <td class="text-end pe-2 fw-semibold">Criado em:</td>
+                            <td>
+                                @Model.Dados.Audit.DataCriacao.ToString("g")
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="text-end pe-2 fw-semibold">Criado por:</td>
+                            <td>@Model.Dados.Audit.CriadoPor.Nome</td>
+                        </tr>
+                        <tr>
+                            <td class="text-end pe-2 fw-semibold">Alterado em:</td>
+                            <td>
+                                @Model.Dados.Audit.DataRevisao.ToString("g")
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="text-end pe-2 fw-semibold">Alterado por:</td>
+                            <td>
+                                @Model.Dados.Audit.Revisor.Nome
+                            </td>
+                        </tr>
+                    </table>
+                }
+            </div>
+            <div class="card-footer text-end">
+                <button class="ladda-button btn btn-sm btn-primary js-spin-button" data-style="zoom-in" id="BtnCriarPesquisa">
+                    @if (Model.EhNovo)
+                    {
+                        Write("Criar Pesquisa");
+                    }
+                    else
+                    {
+                        Write("Alterar Pesquisa");
+                    }
+
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="col-3 mh-100">
+
+        <div class="card mh-100">
+            <div class="card-header">
+                <h6 class="mb-0">Etapas da pesquisa</h6>
+            </div>
+            <div class="card-body pt-0">
+                <div id="EtapasContainer">
+                </div>
+
+                <div class="text-center mt-4">
+                    <div>Adicionar Etapa</div>
+
+                    <div class="btn-group">
+                        <button type="button" id="BtnAddEtapa" class="btn btn-link dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false"><i class="fa-light fa-circle-plus fa-2x"></i></button>
+                        <div class="dropdown-menu" id="MenuAddEtapa" style="">
+                            <a href="#" class="dropdown-item js-add-etapa-mn-item" data-tipo="resposta-curta"><i class="etapa-icon icon-resposta-curta"></i><span class="ms-2">Resposta Curta</span></a>
+                            <a href="#" class="dropdown-item js-add-etapa-mn-item" data-tipo="resposta-longa"><i class="etapa-icon icon-resposta-longa"></i><span class="ms-2">Resposta Longa</span></a>
+                            <div class="dropdown-divider"></div>
+                            <a href="#" class="dropdown-item js-add-etapa-mn-item" data-tipo="escolha-unica"><i class="etapa-icon icon-escolha-unica"></i><span class="ms-2">Escolha Única</span></a>
+                            <a href="#" class="dropdown-item js-add-etapa-mn-item" data-tipo="multipla-escolha"><i class="etapa-icon icon-multipla-escolha"></i><span class="ms-2">Múltipla Escolha</span></a>
+                            <div class="dropdown-divider"></div>
+                            <a href="#" class="dropdown-item js-add-etapa-mn-item" data-tipo="resposta-pontuacao"><i class="etapa-icon icon-pontuacao"></i><span class="ms-2">Pontuação</span></a>
+                            <a href="#" class="dropdown-item js-add-etapa-mn-item" data-tipo="resposta-classificacao"><i class="etapa-icon icon-classificacao"></i><span class="ms-2">Classificação</span></a>
+                            <div class="dropdown-divider"></div>
+                            <a href="#" class="dropdown-item js-add-etapa-mn-item" data-tipo="resposta-data"><i class="etapa-icon icon-data"></i><span class="ms-2">Data</span></a>
+                            <a href="#" class="dropdown-item js-add-etapa-mn-item" data-tipo="resposta-hora"><i class="etapa-icon icon-hora"></i><span class="ms-2">Hora</span></a>
+                            <div class="dropdown-divider"></div>
+                            <a href="#" class="dropdown-item js-add-etapa-mn-item" data-tipo="resposta-texto"><i class="etapa-icon icon-texto"></i><span class="ms-2">Texto</span></a>
+                            <a href="#" class="dropdown-item js-add-etapa-mn-item" data-tipo="resposta-imagem"><i class="etapa-icon icon-imagem"></i><span class="ms-2">Imagem</span></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <div class="col-6">
+        <div class="card">
+
+            <div class="card-header d-flex align-items-center">
+                <h6 class="mb-0">
+                    <span id="EtapaTitulo" contenteditable="false">
+                        Propriedades da Etapa
+                    </span>
+                </h6>
+                <div class="ms-auto">
+                    <div class="hstack gap-2">
+                        <button class="ladda-button btn btn-xsm btn-primary js-spin-button disabled" data-style="zoom-in" id="BtnVisualizar">
+                            <i class="fa-solid fa-eye me-1"></i>
+                            Visualizar
+                        </button>
+                        <button class="btn btnbtn-xsm btn-danger disabled" id="BtnExcluirEtapa">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-body">
+
+                <div id="MVProps">
+                    <div class="js-mvview mvprops_noprops" id="MVProps_NoProps">
+
+                        <div>
+                            <i class="fa-light fa-grid-round-2-plus d-block fa-2x"></i>
+                            <div>Crie uma nova etapa</div>
+                        </div>
+
+                    </div>
+                    <div class="js-mvview d-none" id="MVProps_Props">
+                    </div>
+                </div>
+
+
+
+            </div>
+
+            <div class="card-footer text-end">
+                <button class="btn btn-primary btn-sm disabled" id="BtnSalvarControle">Salvar Etapa</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<template id="Tpl_TextoCurto">
+
+    <div class="mb-3">
+        <label class="form-label">Descrição:</label>
+        <div class="form-control" id="Editor"></div>
+    </div>
+    <div class="form-check form-check-inline form-switch form-check">
+        <label class="form-check-label" for="chkRequerido">Etapa obrigatória:</label>
+        <input type="checkbox" class="form-check-input" id="chkRequerido" checked="">
+    </div>
+
+</template>
+<template id="Tpl_TextoLongo">
+
+    <div class="mb-3">
+        <label class="form-label">Descrição:</label>
+        <div class="form-control" id="Editor"></div>
+    </div>
+    <div class="form-check form-check-inline form-switch form-check">
+        <label class="form-check-label" for="chkRequerido">Etapa obrigatória:</label>
+        <input type="checkbox" class="form-check-input" id="chkRequerido" checked="">
+    </div>
+
+</template>
+<template id="Tpl_EscolhaUnica">
+
+    <div class="mb-3">
+        <label class="form-label">Descrição:</label>
+        <div class="form-control mb-4" id="Editor"></div>
+    </div>
+
+    <div id="OptContainer">
+        <div class="form-check mt-2 etapa-opt-line js-opt-line del-nao-permitido">
+            <div class="opt-form">
+                <input type="radio" class="form-check-input" name="cr-l">
+                <label class="form-check-label" contenteditable="true">Opção 1</label>
+            </div>
+            <div class="opt-actions">
+                <a href="" class="me-2 d-none"><i class="fa-solid fa-siren-on act-icon"></i></a>
+                <a href="#" class="lnk-del"><i class="fa-solid fa-xmark act-icon icon-delete"></i></a>
+            </div>
+        </div>
+
+        <div class="form-check mt-2 etapa-opt-line js-opt-line del-nao-permitido">
+            <div class="opt-form">
+                <input type="radio" class="form-check-input" name="cr-l">
+                <label class="form-check-label" contenteditable="true">Opção 2</label>
+            </div>
+            <div class="opt-actions">
+                <div class="btn-group d-inline-block d-none">
+                    <button type="button" class="btn btn-link dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">Notificar Email</button>
+                    <div class="dropdown-menu" style="">
+                        <a href="#" class="dropdown-item"><i class="fa-solid fa-retweet me-2"></i>Alterar</a>
+                        <a href="#" class="dropdown-item"><i class="fa-solid fa-xmark text-danger me-2"></i>Excluir</a>
+                    </div>
+                </div>
+                <a href="#" class="lnk-del"><i class="fa-solid fa-xmark act-icon icon-delete"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <div class="mb-2 mt-2 ps-1">
+        <a href="#" id="AddOpt"><i class="fa-regular fa-plus me-2"></i>Adicionar opção</a>
+    </div>
+    <div class="form-check form-check-inline form-switch form-check mt-2">
+        <label class="form-check-label" for="chkRequerido">Etapa obrigatória:</label>
+        <input type="checkbox" class="form-check-input" id="chkRequerido" checked="">
+    </div>
+
+</template>
+<template id="Tpl_MultiplaEscolha">
+
+
+    <div class="mb-3">
+        <label class="form-label">Descrição:</label>
+        <div class="form-control mb-4" id="Editor"></div>
+    </div>
+
+    <div id="OptContainer">
+        <div class="form-check mt-2 etapa-opt-line js-opt-line del-nao-permitido">
+            <div class="opt-form">
+                <input type="checkbox" class="form-check-input">
+                <label class="form-check-label" contenteditable="true">Caixa de seleção 1</label>
+            </div>
+            <div class="opt-actions">
+                <div class="btn-group d-inline-block d-none">
+                    <button type="button" class="btn btn-link dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">Notificar Email</button>
+                    <div class="dropdown-menu" style="">
+                        <a href="#" class="dropdown-item"><i class="fa-solid fa-retweet me-2"></i>Alterar</a>
+                        <a href="#" class="dropdown-item"><i class="fa-solid fa-xmark text-danger me-2"></i>Excluir</a>
+                    </div>
+                </div>
+                <a href="#" class="lnk-del"><i class="fa-solid fa-xmark act-icon icon-delete"></i></a>
+            </div>
+        </div>
+    </div>
+    <div class="mb-2 mt-2 ps-1">
+        <a href="#" id="AddOpt"><i class="fa-regular fa-plus me-2"></i>Adicionar Caixa de Seleção</a>
+    </div>
+    <div class="form-check form-check-inline form-switch form-check mt-2">
+        <label class="form-check-label" for="chkRequerido">Etapa obrigatória:</label>
+        <input type="checkbox" class="form-check-input" id="chkRequerido" checked="">
+    </div>
+
+</template>
+<template id="Tpl_Pontuacao">
+
+    <div class="mb-3">
+        <label class="form-label">Descrição:</label>
+        <div class="form-control" id="Editor"></div>
+    </div>
+    <div class="row mb-3">
+        <label class="col-form-label col-lg-3">Limites:</label>
+        <div class="col-lg-9">
+            <div class="input-group">
+                <span class="input-group-text">
+                    De:
+                </span>
+                <select class="form-select" id="CmbDe">
+                    <option value="1" selected>1</option>
+                    <option value="0">0</option>
+                </select>
+                <span class="input-group-text">
+                    Até:
+                </span>
+                <select class="form-select" id="CmbAte">
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5" selected>5</option>
+                    <option value="6">6</option>
+                    <option value="7">7</option>
+                    <option value="8">8</option>
+                    <option value="9">9</option>
+                    <option value="10">10</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-check form-check-inline form-switch form-check">
+        <label class="form-check-label" for="chkRequerido">Etapa obrigatória:</label>
+        <input type="checkbox" class="form-check-input" id="chkRequerido" checked="">
+    </div>
+
+</template>
+<template id="Tpl_Classificacao">
+
+    <div class="mb-3">
+        <label class="form-label">Descrição:</label>
+        <div class="form-control" id="Editor"></div>
+    </div>
+    <div class="row mb-3">
+        <label class="col-form-label col-1">Estrelas:</label>
+        <div class="col-2">
+            <select class="form-select" id="CmbEstrelas">
+                <option value="3">3</option>
+                <option value="5" selected>5</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="form-check form-check-inline form-switch form-check">
+        <label class="form-check-label" for="chkRequerido">Etapa obrigatória:</label>
+        <input type="checkbox" class="form-check-input" id="chkRequerido" checked="">
+    </div>
+
+</template>
+<template id="Tpl_Texto">
+
+    <div class="mb-3">
+        <label class="form-label">Descrição:</label>
+        <div class="form-control" id="Editor"></div>
+    </div>
+
+</template>
+<template id="Tpl_Imagem">
+
+    <div class="mb-3">
+        <label class="form-label">Descrição:</label>
+        <div class="form-control" id="Editor"></div>
+    </div>
+    <div id="ImgPreviewWrap" class="d-none">
+        <img id="ImgPreview" class="img-preview" alt="" />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Imagem:</label>
+        <input type="file" class="form-control" id="Arquivo" accept="image/png, image/jpeg">
+        <div class="form-text text-muted">Formatos aceitos: png, jpg - Tamanho máximo 1000px x 1000px (LxA)</div>
+    </div>
+
+
+</template>
+<template id="Tpl_Data">
+
+    <div class="mb-3">
+        <label class="form-label">Descrição:</label>
+        <div class="form-control" id="Editor"></div>
+    </div>
+    <div class="row mb-3">
+        <label class="col-form-label col-2 text-end">Data mínima:</label>
+        <div class="col-2">
+            <input type="date" class="form-control" id="DtMin" />
+        </div>
+        <div class="col-3">
+            <div class="form-check form-switch mb-2">
+                <input type="checkbox" class="form-check-input js-chkdtatual" data-for="DtMin" id="chkMinDataAtual">
+                <label class="form-check-label" for="chkMinDataAtual">Considerar Data atual</label>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <label class="col-form-label col-2 text-end">Data máxima:</label>
+        <div class="col-2">
+            <input type="date" class="form-control" id="DtMax" />
+        </div>
+        <div class="col-3">
+            <div class="form-check form-switch mb-2">
+                <input type="checkbox" class="form-check-input js-chkdtatual" data-for="DtMax" id="chkMaxDataAtual">
+                <label class="form-check-label" for="chkMaxDataAtual">Considerar Data atual</label>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-check form-check-inline form-switch form-check">
+        <label class="form-check-label" for="chkRequerido">Etapa obrigatória:</label>
+        <input type="checkbox" class="form-check-input" id="chkRequerido" checked="">
+    </div>
+
+</template>
+<template id="Tpl_Hora">
+
+    <div class="mb-3">
+        <label class="form-label">Descrição:</label>
+        <div class="form-control" id="Editor"></div>
+    </div>
+    <div class="row mb-3">
+        <label class="col-form-label col-2 text-end">Hora mínima:</label>
+        <div class="col-2">
+            <input type="time" class="form-control" id="HoraMin" />
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <label class="col-form-label col-2 text-end">Hora máxima:</label>
+        <div class="col-2">
+            <input type="time" class="form-control" id="HoraMax" />
+        </div>
+    </div>
+
+    <div class="form-check form-check-inline form-switch form-check">
+        <label class="form-check-label" for="chkRequerido">Etapa obrigatória:</label>
+        <input type="checkbox" class="form-check-input" id="chkRequerido" checked="">
+    </div>
+
+
+</template>
+
+<template id="Tpl_snippet">
+
+    <div class="etapa-snippet">
+        <div class="handle">
+            <i class="fa-solid fa-grip-dots-vertical"></i>
+        </div>
+        <div class="body">
+            <h6 class="mb-0">
+                <i class="js-snippet-icon etapa-icon"></i>
+                <span class="ms-1 js-snippet-nome">Etapa</span>
+            </h6>
+            <div class="tipo-etapa js-snippet-tipo"></div>
+        </div>
+        <div class="view">
+            <i class="fa-solid fa-caret-right fa-2x"></i>
+        </div>
+    </div>
+
+</template>
+
+<template>
+
+    <div class="etapa-snippet">
+        <div class="handle">
+            <i class="fa-solid fa-grip-dots-vertical"></i>
+        </div>
+        <div class="body">
+            <h6 class="mb-0">
+                <i class="etapa-icon icon-resposta-curta"></i>
+                <span class="ms-1">Etapa 2</span>
+            </h6>
+            <div class="tipo-etapa">Resposta simples</div>
+        </div>
+        <div class="view">
+            <i class="fa-solid fa-caret-right fa-2x"></i>
+        </div>
+    </div>
+    <div class="etapa-snippet">
+        <div class="handle">
+            <i class="fa-solid fa-grip-dots-vertical"></i>
+        </div>
+        <div class="body">
+            <h6 class="mb-0">
+                <i class="etapa-icon icon-resposta-longa"></i>
+                <span class="ms-1">Etapa 2</span>
+            </h6>
+            <div class="tipo-etapa">Resposta longa</div>
+        </div>
+        <div class="view d-none">
+            <i class="fa-solid fa-caret-right fa-2x"></i>
+        </div>
+    </div>
+    <div class="etapa-snippet">
+        <div class="handle">
+            <i class="fa-solid fa-grip-dots-vertical"></i>
+
+        </div>
+        <div class="body">
+            <h6 class="mb-0">
+                <i class="etapa-icon icon-escolha-unica"></i>
+                <span class="ms-1">Etapa 3</span>
+            </h6>
+            <div class="tipo-etapa">Escolha Única</div>
+        </div>
+        <div class="view d-none">
+            <i class="fa-solid fa-caret-right fa-2x"></i>
+        </div>
+    </div>
+    <div class="etapa-snippet">
+        <div class="handle">
+            <i class="fa-solid fa-grip-dots-vertical"></i>
+
+        </div>
+        <div class="body">
+            <h6 class="mb-0">
+                <i class="etapa-icon icon-multipla-escolha"></i>
+                <span class="ms-1">Etapa 3</span>
+            </h6>
+            <div class="tipo-etapa">Multipla Escolha</div>
+        </div>
+        <div class="view d-none">
+            <i class="fa-solid fa-caret-right fa-2x"></i>
+        </div>
+    </div>
+    <div class="etapa-snippet">
+        <div class="handle">
+            <i class="fa-solid fa-grip-dots-vertical"></i>
+
+        </div>
+        <div class="body">
+            <h6 class="mb-0">
+                <i class="etapa-icon icon-pontuacao"></i>
+                <span class="ms-1">Etapa 5</span>
+            </h6>
+            <div class="tipo-etapa">Pontuação</div>
+        </div>
+        <div class="view d-none">
+            <i class="fa-solid fa-caret-right fa-2x"></i>
+        </div>
+    </div>
+    <div class="etapa-snippet">
+        <div class="handle">
+            <i class="fa-solid fa-grip-dots-vertical"></i>
+
+        </div>
+        <div class="body">
+            <h6 class="mb-0">
+                <i class="etapa-icon icon-classificacao"></i>
+                <span class="ms-1">Etapa 6</span>
+            </h6>
+            <div class="tipo-etapa">Classifição</div>
+        </div>
+        <div class="view d-none">
+            <i class="fa-solid fa-caret-right fa-2x"></i>
+        </div>
+    </div>
+    <div class="etapa-snippet">
+        <div class="handle">
+            <i class="fa-solid fa-grip-dots-vertical"></i>
+
+        </div>
+        <div class="body">
+            <h6 class="mb-0">
+                <i class="etapa-icon icon-texto"></i>
+                <span class="ms-1">Etapa 7</span>
+            </h6>
+            <div class="tipo-etapa">Texto</div>
+        </div>
+        <div class="view d-none">
+            <i class="fa-solid fa-caret-right fa-2x"></i>
+        </div>
+    </div>
+    <div class="etapa-snippet">
+        <div class="handle">
+            <i class="fa-solid fa-grip-dots-vertical"></i>
+
+        </div>
+        <div class="body">
+            <h6 class="mb-0">
+                <i class="etapa-icon icon-imagem"></i>
+                <span class="ms-1">Etapa 8</span>
+            </h6>
+            <div class="tipo-etapa">Imagem</div>
+        </div>
+        <div class="view d-none">
+            <i class="fa-solid fa-caret-right fa-2x"></i>
+        </div>
+    </div>
+    <div class="etapa-snippet">
+        <div class="handle">
+            <i class="fa-solid fa-grip-dots-vertical"></i>
+
+        </div>
+        <div class="body">
+            <h6 class="mb-0">
+                <i class="etapa-icon icon-data"></i>
+                <span class="ms-1">Etapa 9</span>
+            </h6>
+            <div class="tipo-etapa">Data</div>
+        </div>
+        <div class="view d-none">
+            <i class="fa-solid fa-caret-right fa-2x"></i>
+        </div>
+    </div>
+    <div class="etapa-snippet">
+        <div class="handle">
+            <i class="fa-solid fa-grip-dots-vertical"></i>
+
+        </div>
+        <div class="body">
+            <h6 class="mb-0">
+                <i class="etapa-icon icon-hora"></i>
+                <span class="ms-1">Etapa 10</span>
+            </h6>
+            <div class="tipo-etapa">Hora</div>
+        </div>
+        <div class="view d-none">
+            <i class="fa-solid fa-caret-right fa-2x"></i>
+        </div>
+    </div>
+
+</template>

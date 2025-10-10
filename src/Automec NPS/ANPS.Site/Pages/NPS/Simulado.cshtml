@@ -1,0 +1,39 @@
+﻿@page "/nps/sim/{PesquisaID:int}"
+@model ANPS.Site.Pages.NPS.SimuladoModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>NPS</title>
+    <bundle name="NPS-Essenciais" />
+</head>
+<body>
+    <div class="nps-content">
+        <header>
+            <img src="@Model.LogoSrc" class="logo">
+        </header>
+        <main>
+            <div id="EtapasWrap">
+                @Html.Raw(Model.PreviewHtml)
+            </div>
+            <div id="Fim" style="display:none;">
+
+                <h2 class="text-center">
+                    <i class="fa-light fa-circle-check fa-2x" style="margin-bottom: 10px;"></i><br />
+                    Pesquisa Finalizada!
+                </h2>
+
+            </div>
+        </main>
+        <footer>
+
+            @Html.Raw(Model.Rodape)
+
+        </footer>
+    </div>
+</body>
+</html>

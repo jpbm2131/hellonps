@@ -1,0 +1,32 @@
+@import "..\\Controles\\Gauge";
+table{
+	td{
+		line-height: 1.35rem;
+	}
+}
+.cards-wrapper{
+	
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+	gap: 1.5rem;
+	justify-items: start;
+
+	.card{
+		
+		width: 100%;
+
+		transition: box-shadow .250s;
+
+		&:hover{
+			cursor: pointer;
+			box-shadow: 0 0 4px 3px #0000002b;
+		}
+
+		h5{
+			white-space: nowrap;
+			text-overflow: ellipsis;
+			width: 100%;
+			overflow: hidden;
+		}
+	}
+}

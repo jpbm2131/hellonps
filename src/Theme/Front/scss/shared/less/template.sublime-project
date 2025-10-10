@@ -1,0 +1,20 @@
+{
+	"folders":
+	[
+		{
+			"path": ".",
+		},
+		{
+			"path": "..\\..\\..\\..\\..\\Theme\\scss"
+		},
+	],
+	"settings":
+	{
+		"less2css":
+		{
+			"autoCompile": true,
+			"minify": true,
+			"outputDir": "..\\pages",
+		}
+	}
+}

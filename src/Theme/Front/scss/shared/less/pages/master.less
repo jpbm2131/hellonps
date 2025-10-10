@@ -1,0 +1,43 @@
+@import "..\\Overrides\\Limitless";
+@import "..\\Overrides\\Selectize";
+@import "..\\Overrides\\FileInput";
+@import "..\\Overrides\\IziToast";
+@import "..\\Controles\\Action-Buttons";
+@import "..\\Controles\\Modais";
+
+//# GRID 
+table {
+	tr{
+		.grid-empty{
+			text-align: center;
+			i{
+				display: block;
+				font-size: 2rem;
+			}
+		}
+		td{
+			&:has(.grid-empty){
+				--table-striped-bg: var(--white);
+				pointer-events: none;
+				padding: var(--spacer) 0;
+				background-color: var(--white);
+			}
+		}
+	}
+}
+
+.modal-close{
+	cursor: pointer;
+}
+
+.disable, .disabled{
+	pointer-events: none;
+}
+
+.navbar-brand{
+	img
+	{
+		height: 40px;
+		position: absolute;
+	}
+}

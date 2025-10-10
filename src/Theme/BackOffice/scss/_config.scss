@@ -1,0 +1,130 @@
+/* ------------------------------------------------------------------------------
+ *
+ *  # Global configuration
+ *
+ *  Here you can change main theme, enable or disable certain components and
+ *  optional styles. This allows you to include only components that you need.
+ *
+ *  'false'  - enables component and includes it to main CSS file.
+ *  'false' - disables component and excludes it from main CSS file.
+ *
+ * ---------------------------------------------------------------------------- */
+
+
+//
+// Core settings
+// ------------------------------
+//
+
+//** Icon sets: 'Phosphor', 'icomoon', 'material-icons', 'Font Awesome 5 Free'
+$icon-font-family:   'Phosphor' !default;
+$icon-font-size:     1.25rem !default;
+$icon-font-size-lg:  $icon-font-size * 1.2 !default;
+$icon-font-size-sm:  $icon-font-size * .8 !default;
+
+
+//
+// Layout
+// ------------------------------
+//
+
+//** Sidebar navigation types
+$enable-sidebar-nav-icons-reverse:    true !default;
+$enable-sidebar-nav-bordered:         true !default;
+
+//** Boxed layouts
+$enable-boxed:                        false !default;
+
+
+//
+// Components
+// ------------------------------
+//
+
+//** Forms
+$enable-select2:                      true !default;
+$enable-multiselect:                  false !default;
+$enable-autocomplete:                 true !default;
+$enable-passy:                        false !default;
+$enable-validation:                   false !default;
+$enable-wizard:                       false !default;
+$enable-dual-listbox:                 false !default;
+$enable-tokenfield:                   true !default;
+
+
+//** Editors
+$enable-quill:                        false !default;
+$enable-ckeditor:                     true !default;
+$enable-trumbowyg:                    false !default;
+$enable-ace:                          false !default;
+
+
+//** Pickers
+$enable-daterange:                    false !default;
+$enable-datepicker:                   false !default;
+$enable-spectrum:                     false !default;
+
+
+//** File uploaders
+$enable-plupload:                     false !default;
+$enable-fileinput:                    false !default;
+$enable-dropzone:                     true !default;
+
+
+//** Notifications
+$enable-noty:                         false !default;
+$enable-sweetalert:                   false !default;
+
+
+//** Sliders
+$enable-noui:                         false !default;
+$enable-ion:                          false !default;
+
+
+//** Charts
+$enable-charts:                       false !default;
+$enable-d3:                           false !default;
+$enable-c3:                           false !default;
+
+
+//** Maps
+$enable-maps:                         false !default;
+$enable-echarts-maps:                 false !default;
+$enable-leaflet-maps:                 false !default;
+
+
+//** Tables
+$enable-datatable:                    true !default;
+$enable-datatable-select:             true !default;
+$enable-datatable-scroller:           true !default;
+$enable-datatable-row-reorder:        true !default;
+$enable-datatable-responsive:         true !default;
+$enable-datatable-keytable:           true !default;
+$enable-datatable-fixed-columns:      true !default;
+$enable-datatable-colreorder:         true !default;
+$enable-datatable-buttons:            true !default;
+$enable-datatable-autofill:           true !default;
+
+
+//** Page kits
+$enable-blog:                         false !default;
+$enable-timeline:                     false !default;
+$enable-login:                        false !default;
+$enable-error:                        false !default;
+$enable-profile:                      false !default;
+$enable-tasks:                        false !default;
+$enable-inbox:                        false !default;
+$enable-chat:                         false !default;
+
+
+//** Misc
+$enable-fab:                          false !default;
+$enable-glightbox:                    false !default;
+$enable-fancytree:                    true !default;
+$enable-fullcalendar:                 false !default;
+$enable-image-cropper:                false !default;
+$enable-dragula:                      false !default;
+$enable-headroom:                     false !default;
+$enable-prism:                        false !default;
+$enable-demo:                         false !default;
+$enable-ribbon:                       false !default;

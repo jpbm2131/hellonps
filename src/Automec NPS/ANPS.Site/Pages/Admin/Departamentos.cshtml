@@ -1,0 +1,223 @@
+﻿@page
+@model ANPS.Site.Pages.Admin.DepartamentosModel
+@{
+    Layout = "/pages/Shared/_Layout.cshtml";
+}
+
+@section scripts {
+    <bundle name="Departamentos" />
+}
+@section modals {
+
+    <modal-win class="modal fade" id="ModalEstabelecimentoMgr" data-bs-backdrop="static" tabindex="-1" style="display:none">
+        <div class="modal-dialog modal-dialog-centered  modal-dialog-scrollable modal-sm">
+            <div class="modal-content rounded">
+
+                <div class="modal-header">
+                    <h5 class="modal-title js-titulo">Cadastro de Estabelecimento</h5>
+                    <button class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body pb-2" id="VFormEstabelecimento">
+                    <!-- Conteudo -->
+
+                    <div class="mb-3">
+                        <label class="form-label" for="txtEstabelecimentoNome">Estabelecimento:</label>
+                        <input type="text" class="form-control" id="txtEstabelecimentoNome" required autofocus placeholder="Nome do estabelecimento">
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+
+                    <button class="btn btn-link" data-bs-dismiss="modal">Fechar</button>
+
+                    <div class="ms-auto my-auto">
+                        <button class="ladda-button btn btn-sm btn-primary js-spin-button" id="BtnSalvarEstabelecimento" data-style="zoom-in">
+                            <i class="fa-light fa-floppy-disk me-2"></i>
+                            Salvar
+                        </button>
+                    </div>
+
+
+                </div>
+
+            </div>
+        </div>
+        <!-- Templates do Modal -->
+    </modal-win>
+
+    <modal-win class="modal fade" id="ModalDepartamentoMgr" data-bs-backdrop="static" tabindex="-1" style="display:none">
+        <div class="modal-dialog modal-dialog-centered  modal-dialog-scrollable modal-sm">
+            <div class="modal-content rounded">
+
+                <div class="modal-header">
+                    <h5 class="modal-title js-titulo">Cadastro de Departamento</h5>
+                    <button class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body pb-2" id="VFormDepartamento">
+                    <!-- Conteudo -->
+
+                    <div class="mb-3">
+                        <label class="form-label" for="txtDepartamentoNome">Departamento:</label>
+                        <input type="text" class="form-control" id="txtDepartamentoNome" required autofocus placeholder="Nome do departamento">
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+
+                    <button class="btn btn-link" data-bs-dismiss="modal">Fechar</button>
+
+                    <div class="ms-auto my-auto">
+                        <button class="ladda-button btn btn-sm btn-primary js-spin-button" id="BtnSalvarDepartamento" data-style="zoom-in">
+                            <i class="fa-light fa-floppy-disk me-2"></i>
+                            Salvar
+                        </button>
+                    </div>
+
+
+                </div>
+
+            </div>
+        </div>
+        <!-- Templates do Modal -->
+    </modal-win>
+
+}
+
+<div class="card h-100 overflow-hidden">
+    <div class="card-header d-sm-flex align-items-sm-center py-sm-0">
+        <h6 class="py-3 mb-0">Departamento</h6>
+        <div class="ms-auto my-auto d-flex align-items-center">
+            <span class="me-3">Estabelecimento:</span>
+            <div class="input-group">
+                <select class="form-select" id="cmbEstabelecimentos">
+                    <webcontrol webcontrol="@Model.OptionsEstabelecimentos" />
+                </select>
+                <button class="btn btn-light disabled" type="button" id="BtnEditarEstabelecimento" title="Editar"><i class="fa-light fa-pen"></i></button>
+                <button class="btn btn-light" type="button" id="BtnAddEstabelecimento" title="Adicionar"><i class="fa-light fa-plus"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <div class="card-body p-0 h0">
+
+        <div id="MainMultiView" class="h-100">
+
+            <div class="js-view  h-100" id="MVMain_Selecao">
+                <div class="d-flex align-items-center justify-content-center h-100">
+
+                    <div class="text-center esmaecido">
+                        <i class="fa-light fa-industry-windows fa-4x d-block"></i>
+                        <h4>Selecione um estabelecimento</h4>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="js-view d-none h-100" id="MVMain_SemDpto">
+
+                <div class="d-flex align-items-center justify-content-center h-100">
+
+                    <div class="text-center esmaecido">
+                        <i class="fa-light fa-puzzle fa-4x d-block"></i>
+                        <h4 class="d-block">Ainda não há departamento para este estabelecimento</h4>
+                        <button class="btn btn-primary btn-lg" id="BtnAddPrimeiroDpto">Criar Departamento</button>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="js-view d-none h-100 maxh-100" id="MVMain_Dpto">
+
+                <div class="h-100 maxh-100" style="max-height: 100%;">
+
+                    <div class="d-flex dpto-wrapper">
+
+                        <div class="col-esquerda border-end">
+                            <div class="p-3 pt-1 border-bottom">
+                                <span class="me-3">Departamento:</span>
+                                <div class="input-group">
+                                    <select class="form-select" id="cmbDepartamentos">
+                                    </select>
+                                    <button class="btn btn-light disabled" type="button" id="BtnEditarDepartamento" title="Editar"><i class="fa-light fa-pen"></i></button>
+                                    <button class="btn btn-light" type="button" id="BtnAddDepartamento" title="Adicionar"><i class="fa-light fa-plus"></i></button>
+                                </div>
+                            </div>
+                            <div class="p-3 pt-2 ultimas-campanhas-wrap">
+
+
+                                <h6>Últimas Campanhas</h6>
+                                <ul id="UltimasCampanhas">
+                                    <!-- Últimas campanhas -->
+                                </ul>
+
+
+                            </div>
+                        </div>
+
+                        <div class="col-direita h-100">
+
+                            <div class="border rounded-2 d-block m-3 painel-principal p-3">
+
+                                <h5 class="border-bottom">Atribuição de Operadores</h5>
+                                <div class="d-flex grid-wrap">
+
+                                    <div class="d-flex paineis-users">
+                                        <div class="grid">
+                                            <div class="col1 grid-pnl border rounded-1 p-2 overflow-hidden lista-usuarios">
+
+                                                <div class="wrapper">
+                                                    <div class="flex-0"><h6>Operadores livres</h6></div>
+                                                    <div class="scroll-y">
+                                                        <ul id="OperadoresLivres">
+                                                            <!-- Usuarios Livres -->
+                                                        </ul>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                            <div class="col2a grid-pnl border rounded-1 p-2 overflow-hidden">
+                                                <div class="wrapper">
+                                                    <div class="flex-0"><h6>Operadores</h6></div>
+                                                    <div class="scroll-y">
+                                                        <ul id="Operadores">
+                                                            <!-- Operadores -->
+                                                        </ul>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                            <div class="col2b grid-pnl border rounded-1 p-2 overflow-hidden">
+                                                <div class="wrapper">
+                                                    <div class="flex-0"><h6>Gestores</h6></div>
+                                                    <div class="scroll-y">
+                                                        <ul id="Gestores">
+                                                            <!-- Gestores -->
+                                                        </ul>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+@* <webcontrol webcontrol="@Model.GridDepartamentos" /> *@
+
+

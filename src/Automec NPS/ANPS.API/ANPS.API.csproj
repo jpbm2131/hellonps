@@ -1,0 +1,44 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+    <PropertyGroup>
+        <TargetFramework>net9.0</TargetFramework>
+        <Nullable>disable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <Content Remove="ExcelDataReader.deps.json" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <Using Remove="Microsoft.Extensions.Logging" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <None Include="ExcelDataReader.deps.json">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </None>
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Pnukee.Framework.Net" Version="1.11.1" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\ANPS.API.Code\ANPS.API.Code.csproj" />
+        <ProjectReference Include="..\ANPS.Lib\ANPS.Lib.csproj" />
+        <ProjectReference Include="..\ANPS.Sistema\ANPS.Sistema.csproj" />
+        <ProjectReference Include="..\ANPS.UIBuilder\ANPS.UIBuilder.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <Folder Include="Assets\" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <None Update="ANPS-BD-PK-DEV.crt">
+            <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </None>
+    </ItemGroup>
+
+</Project>

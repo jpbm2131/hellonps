@@ -1,0 +1,36 @@
+/* ------------------------------------------------------------------------------
+ *
+ *  # Font Awesome icons base
+ *
+ *  Main file to compile. Do not change file order. Default output file: styles.min.css
+ *
+ * ---------------------------------------------------------------------------- */
+
+ // Import custom template config
+@import "../../../../config";
+@import "../../../../utils/ll-functions";
+@import "../../../../utils/ll-mixins";
+
+// Configuration
+@import "../../../../_bootstrap/functions";
+@import "../../../../_bootstrap/variables";
+@import "../../../../_bootstrap/mixins";
+
+// Import template's variables
+@import "../../../../layouts/layout_1/variables/variables-core";
+@import "../../../../layouts/layout_1/variables/variables-custom";
+@import "../../../../bootstrap_limitless/maps";
+@import "../../../../bootstrap_limitless/mixins";
+@import "../../../../bootstrap_limitless/utilities";
+
+// Import icon set
+@import "../fontawesome.scss";
+@import "../light.scss";
+@import "../regular.scss";
+@import "../solid.scss";
+@import "../thin.scss";
+@import "../sharp-light.scss";
+@import "../sharp-regular.scss";
+@import "../sharp-solid.scss";
+@import "../sharp-thin.scss";
+@import "../brands.scss";

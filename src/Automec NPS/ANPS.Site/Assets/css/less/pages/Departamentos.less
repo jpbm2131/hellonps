@@ -1,0 +1,133 @@
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+#cmbEstabelecimentos{
+	min-width: 250px;
+}
+#UltimasCampanhas{
+
+	list-style: none;
+	padding: 0;
+
+	small{
+		display: block;
+		line-height: 1rem;
+	}
+
+	li{
+		margin-bottom: var(--spacer-2);
+	}
+}
+
+.dpto-wrapper{
+	height: 100%;
+}
+.ultimas-campanhas-wrap{
+	overflow-y: auto;
+	height: 100%;
+	height: calc(100% - 79px);
+}
+.h0{
+	height: 0;
+}
+.col-esquerda{
+	flex: 1;
+}
+.col-direita{
+	flex: 3;
+	display: flex;
+	width: 100%;	
+
+	&>div{
+		flex: 1;
+	}
+}
+.painel-principal{
+	background-color: #fafafa;
+
+	.paineis-users{
+		&>div{
+			flex: 1;
+		}
+	}
+}
+
+.grid{
+	display:grid;
+	grid-template-columns: 2fr 1fr;          /* 2 colunas */
+	grid-template-rows: repeat(2, minmax(0,1fr)); /* 2 linhas iguais */
+	gap: var(--spacer);                               /* gap entre células */
+	height: 100%;
+}
+
+.col1{
+	grid-column: 1;        /* primeira coluna */
+	grid-row: 1 / span 2;  /* ocupa as 2 linhas */
+}
+
+.col2a{ grid-column: 2; grid-row: 1; }     /* topo da 2ª coluna */
+.col2b{ grid-column: 2; grid-row: 2; }     /* base da 2ª coluna */
+
+.grid-wrap{
+	height: 100%;
+	padding-bottom: 50px;
+}
+.paineis-users{
+	width: 100%;
+}
+.grid-pnl{
+	background-color: white;
+}
+.lista-usuarios{
+	overflow-y: hidden;
+}
+.grid-pnl{
+	.wrapper{
+		display: flex;
+		flex-direction: column;
+		height: 100%;
+
+		h6{
+			margin-bottom: 0;
+		}
+	}
+}
+.scroll-y{
+	overflow-y: auto;
+}
+#OperadoresLivres, #Operadores, #Gestores {
+	padding-left: 0;
+	li{
+		list-style: none;
+		border-bottom: 1px solid var(--border-color);
+	}
+}
+.scroll-y:has(.li-full){
+
+	min-height: 80%;
+	overflow: hidden;
+
+	ul{
+		display: flex;
+		align-content: center;
+		justify-content: center;
+		align-items: center;
+		height: 100%;
+
+		li{
+			border-bottom: none !important;
+		}
+	}
+}
+.ultimas-campanhas-wrap:has(.li-full){
+
+	ul{
+		height: 90%;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+	}
+
+}

@@ -1,0 +1,25 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>net9.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>disable</Nullable>
+		<NoWarn>CA1860</NoWarn>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<Using Remove="Microsoft.Extensions.Logging" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Pnukee.Auth" Version="1.0.1" />
+		<PackageReference Include="Pnukee.Framework.Net.PostgreSQL" Version="1.7.0" />
+		<PackageReference Include="Serilog" Version="4.3.0" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\ANPS.Lib\ANPS.Lib.csproj" />
+		<ProjectReference Include="..\ANPS.Shared\ANPS.Shared.csproj" />
+	</ItemGroup>
+
+</Project>

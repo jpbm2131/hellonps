@@ -1,0 +1,59 @@
+﻿@using ANPS.Site.Core.Pages
+<!DOCTYPE html>
+<html lang="pt-br" dir="ltr" class="custom-scrollbars">
+<head>
+
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
+    <title>@ViewData["Title"]</title>
+
+    <link rel="icon" type="image/png" href="/assets/images/favicon/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon/favicon.svg" />
+    <link rel="shortcut icon" href="/assets/images/favicon/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicon/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="Hello NPS" />
+    <link rel="manifest" href="/assets/images/favicon/site.webmanifest" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <style>@@import url('https://fonts.googleapis.com/css2?family=Red+Hat+Display:ital,wght@0,300..900;1,300..900&display=swap');</style>
+
+    <bundle name="Essenciais" />
+
+    <!-- Page Scripts -->
+    @if (Model is APPPage)
+    {
+        if (Model.JSPreScripts is not null)
+        {
+            <webcontrol webcontrol="@Model.JSPreScripts" />
+        }
+    }
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+    <!-- Page Scripts -->
+    @if (Model is APPPage)
+    {
+        if (Model.JSScripts is not null)
+        {
+            <webcontrol webcontrol="@Model.JSScripts" />
+        }
+    }
+
+</head>
+
+<body>
+
+    @RenderBody()
+
+    @if (IsSectionDefined("modals"))
+    {
+        <!-- /Modais -->
+        <modais-list>
+            @await RenderSectionAsync("modals", required: false)
+        </modais-list>
+        <!-- /Modais -->
+    }
+</body>
+
+</html>

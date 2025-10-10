@@ -1,0 +1,7 @@
+Para instalar a aplicação
+1. Instalar Node e NPN
+2. Iniciar Gulp: (npm install -g gulp,  npm install --save-dev gulp)
+3. Instalar os módulos node necessários: npm install gulp-postcss autoprefixer gulp-jshint jshint gulp-sass gulp-clean-css gulp-concat gulp-uglify gulp-rename gulp-rtlcss gulp-dart-sass gulp-prompt --save-dev
+
+
+Para compilar o SAAS, execute no terminal: :> gulp

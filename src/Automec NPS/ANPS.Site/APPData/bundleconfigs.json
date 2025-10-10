@@ -1,0 +1,395 @@
+[
+  {
+    "name": "Essenciais",
+    "css": {
+      "endpoint": "/assets/css/bundles/essenciais.css",
+      "sources": [
+        [
+          //"/assets/scripts/plugins/searchbox/searchbox.css",
+          "/assets/css/icones/phosphor.min.css",
+          "/assets/css/icones/fontawesome.min.css",
+          "/assets/scripts/plugins/waitme/waitme.css",
+          "/assets/css/limitless/all.min.css",
+          "/assets/scripts/plugins/ladda/ladda-themeless.min.css",
+          "/assets/scripts/plugins/ladda/ladda-overrides.css",
+          "/assets/scripts/plugins/izitoast/izitoast.min.css",
+          "/assets/css/pages/master.css"
+        ]
+      ]
+    },
+    "js": {
+      "endpoint": "/assets/scripts/bundles/essenciais.js",
+      "sources": [
+        {
+          "virtual": true,
+          "source": "/assets/scripts/virtual/tokenservice.js"
+        },
+        [
+
+          "/assets/scripts/essenciais/jquery-3.7.1.min.js"
+        ],
+        {
+          "virtual": true, //<- quer dizer que não há um arquivo físico
+          "source": "/assets/scripts/virtual/frontconfigs.js"
+        },
+        [
+          //Busca por todos os arquivos em uma pasta e monta um bundle
+          "/assets/scripts/plugins/ladda/"
+        ],
+        [
+          //"/assets/scripts/plugins/searchbox/searchbox.js",
+          "/assets/scripts/essenciais/app.js",
+          "/assets/scripts/plugins/waitme/waitme.js",
+          "/assets/scripts/essenciais/bootstrap.bundle.min.js",
+          "/assets/scripts/essenciais/imask/imask.min.js"
+        ],
+        [
+          "/assets/scripts/plugins/izitoast/izitoast.js"
+        ],
+        [
+          "/assets/scripts/essenciais/handlebars.min.js"
+        ],
+        [
+          "/assets/scripts/essenciais/validador/validador.js",
+          "/assets/scripts/essenciais/validador/senhavalidator.js",
+          "/assets/scripts/essenciais/jscore.js",
+          "/assets/scripts/essenciais/trocarsenha.js"
+        ]
+
+      ]
+    }
+  },
+  {
+    "name": "Login",
+    "js": {
+      "endpoint": "/assets/scripts/bundles/login.js",
+      "sources": [
+        [
+          "/assets/scripts/pages/login/login.js",
+          "/assets/scripts/essenciais/validador/basicvalidators.js"
+        ]
+      ]
+
+    }
+  },
+  {
+    "name": "EscopoSel",
+    "js": {
+      "endpoint": "/assets/scripts/bundles/escoposel.js",
+      "sources": [
+        [
+          "/assets/scripts/pages/escoposel/escoposel.js"
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Menu Maker",
+    "css": {
+      "endpoint": "/assets/css/pages/bundles/menumaker.css",
+      "sources": [
+        "/assets/css/pages/menumaker.css"
+      ]
+    },
+    "js": {
+      "endpoint": "/assets/scripts/bundles/menumaker.js",
+      "sources": [
+        "/assets/scripts/plugins/jquery.fancytree/jquery.fancytree-all-deps.js",
+        "/assets/scripts/plugins/jquery.fancytree/jquery.fancytree.grid.js",
+        "/assets/scripts/plugins/jquery.fancytree/jquery.fancytree.ariagrid.js",
+        "/assets/scripts/plugins/tokenfield/tokenfield.min.js",
+        "/assets/scripts/pages/menumaker/menumaker.js"
+      ]
+    }
+  },
+  {
+    "name": "Departamentos",
+    "css": {
+      "endpoint": "/assets/css/pages/bundles/departamentos.css",
+      "sources": [
+        "/assets/css/pages/departamentos.css"
+      ]
+    },
+    "js": {
+      "endpoint": "/assets/scripts/bundles/departamentos.js",
+      "sources": [
+        "/assets/scripts/pages/departamentos/"
+      ]
+    }
+  },
+  {
+    "name": "Campanhas",
+    "css": {
+      "endpoint": "/assets/css/pages/bundles/campanhas.css",
+      "sources": [
+        "/assets/css/pages/campanhas.css"
+      ]
+    },
+    "js": {
+      "endpoint": "/assets/scripts/bundles/campanhas.js",
+      "sources": [
+        "/assets/scripts/pages/campanhas/"
+      ]
+    }
+  },
+  {
+    "name": "Campanha",
+    "css": {
+      "endpoint": "/assets/css/pages/bundles/campanha.css",
+      "sources": [
+        "/assets/scripts/plugins/tagify/tagify.css",
+        "/assets/css/pages/campanha.css"
+      ]
+    },
+    "js": {
+      "endpoint": "/assets/scripts/bundles/campanha.js",
+      "sources": [
+        "/assets/scripts/plugins/tagify/tagify.js",
+        "/assets/scripts/plugins/echarts/echarts.min.js",
+        "/assets/scripts/pages/campanha/"
+      ]
+    }
+  },
+  {
+    "name": "Criar Campanha",
+    "css": {
+      "endpoint": "/assets/css/pages/bundles/criar_campanha.css",
+      "sources": [
+        "/assets/css/pages/criarcampanha.css"
+      ]
+    },
+    "js": {
+      "endpoint": "/assets/scripts/bundles/criarcampanha.js",
+      "sources": [
+        [
+          "/assets/scripts/plugins/select2/pt-br.js",
+          "/assets/scripts/plugins/select2/select2.min.js"
+        ],
+        [
+          "/assets/scripts/pages/criar_campanha/"
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Pesquisa",
+    "css": {
+      "endpoint": "/assets/css/pages/bundles/pesquisa.css",
+      "sources": [
+        "/assets/css/pages/pesquisa.css"
+      ]
+    },
+    "js": {
+      "endpoint": "/assets/scripts/bundles/pesquisa.js",
+      "sources": [
+        [
+          "/assets/scripts/plugins/dragula/dragula.min.js"
+        ],
+        [
+          "/assets/scripts/plugins/ckeditor/ckeditor_balloon.js",
+          "/assets/scripts/plugins/ckeditor/pt-br.js"
+        ],
+        [
+          "/assets/scripts/pages/pesquisa/"
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Pesquisas",
+    "css": {
+      "endpoint": "/assets/css/pages/bundles/pesquisas.css",
+      "sources": [
+        "/assets/css/pages/pesquisas.css"
+      ]
+    },
+    "js": {
+      "endpoint": "/assets/scripts/bundles/pesquisas.js",
+      "sources": [
+        [
+          "/assets/scripts/pages/pesquisas/"
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Criar Disparo",
+    "css": {
+      "endpoint": "/assets/css/pages/bundles/criar-disparo.css",
+      "sources": [
+        "/assets/css/pages/criardisparo.css"
+      ]
+    },
+    "js": {
+      "endpoint": "/assets/scripts/bundles/criar-disparo.js",
+      "sources": [
+        [
+          "/assets/scripts/plugins/select2/pt-br.js",
+          "/assets/scripts/plugins/select2/select2.min.js"
+        ],
+        [
+          "/assets/scripts/pages/criar_disparo/"
+        ]
+      ]
+    }
+  },
+  {
+    "name": "NPS-Essenciais",
+    "css": {
+      "endpoint": "/assets/css/pages/bundles/nps.css",
+      "sources": [
+        [
+          //"/assets/scripts/plugins/searchbox/searchbox.css",
+          "/assets/css/icones/phosphor.min.css",
+          "/assets/css/icones/fontawesome.min.css",
+          "/assets/scripts/plugins/ladda/ladda-themeless.min.css",
+          "/assets/scripts/plugins/ladda/ladda-overrides.css",
+          "/assets/scripts/plugins/izitoast/iziToast.min.css",
+          "/assets/css/pages/master.css"
+        ],
+        [
+          "/assets/css/nps/nps.css"
+        ]
+      ]
+    },
+    "js": {
+      "endpoint": "/assets/scripts/bundles/nps.js",
+      "sources": [
+        [
+
+          "/assets/scripts/essenciais/jquery-3.7.1.min.js"
+        ],
+        [
+          //Busca por todos os arquivos em uma pasta e monta um bundle
+          "/assets/scripts/plugins/ladda/"
+        ],
+        [
+          //"/assets/scripts/plugins/searchbox/searchbox.js",
+          "/assets/scripts/essenciais/app.js",
+          "/assets/scripts/plugins/waitme/waitme.js",
+          "/assets/scripts/essenciais/bootstrap.bundle.min.js"
+        ],
+        [
+          "/assets/scripts/plugins/izitoast/iziToast.js"
+        ],
+        [
+          "/assets/scripts/essenciais/validador/validador.js",
+          "/assets/scripts/essenciais/jscore.js"
+        ],
+        [
+          "/assets/scripts/pages/nps-base/"
+        ]
+      ]
+    }
+  },
+  {
+    "name": "NPS",
+    "css": {
+      "endpoint": "/assets/css/pages/bundles/nps-final.css",
+      "sources": [
+        [
+          //"/assets/scripts/plugins/searchbox/searchbox.css",
+          "/assets/css/icones/phosphor.min.css",
+          "/assets/css/icones/fontawesome.min.css",
+          "/assets/scripts/plugins/ladda/ladda-themeless.min.css",
+          "/assets/scripts/plugins/ladda/ladda-overrides.css",
+          "/assets/scripts/plugins/izitoast/izitoast.min.css",
+          "/assets/css/pages/master.css"
+        ],
+        [
+          "/assets/css/nps/nps.css",
+          "/assets/css/nps/nps-overrides.css"
+        ]
+      ]
+    },
+    "js": {
+      "endpoint": "/assets/scripts/bundles/nps.js",
+      "sources": [
+        [
+
+          "/assets/scripts/essenciais/jquery-3.7.1.min.js"
+        ],
+        [
+          //Busca por todos os arquivos em uma pasta e monta um bundle
+          "/assets/scripts/plugins/ladda/"
+        ],
+        [
+          //"/assets/scripts/plugins/searchbox/searchbox.js",
+          "/assets/scripts/essenciais/app.js",
+          "/assets/scripts/plugins/waitme/waitme.js",
+          "/assets/scripts/essenciais/bootstrap.bundle.min.js"
+        ],
+        [
+          "/assets/scripts/plugins/izitoast/izitoast.js"
+        ],
+        [
+          "/assets/scripts/essenciais/validador/validador.js",
+          "/assets/scripts/essenciais/jscore.js"
+        ],
+        [
+          "/assets/scripts/pages/nps/"
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Usuarios",
+    "css": {
+      "endpoint": "/assets/css/pages/bundles/usuarios.css",
+      "sources": [
+        [
+          "/assets/css/pages/usuarios.css"
+        ]
+      ]
+    },
+    "js": {
+      "endpoint": "/assets/scripts/bundles/usuarios.js",
+      "sources": [
+        [
+
+          "/assets/scripts/essenciais/validador/usernamevalidator.js",
+          "/assets/scripts/pages/usuarios/"
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Index",
+    "css": {
+      "endpoint": "/assets/css/pages/bundles/index.css",
+      "sources": [
+        [
+          "/assets/css/pages/index.css"
+        ]
+      ]
+    },
+    "js": {
+      "endpoint": "/assets/scripts/bundles/index.js",
+      "sources": [
+        [
+          "/assets/scripts/plugins/echarts/echarts.min.js",
+          "/assets/scripts/pages/index/"
+        ]
+      ]
+    }
+  },
+  {
+    "name": "DefinirSenha",
+    "css": {
+      "endpoint": "/assets/css/pages/bundles/definirsenha.css",
+      "sources": [
+        [
+          "/assets/css/pages/definirsenha.css"
+        ]
+      ]
+    },
+    "js": {
+      "endpoint": "/assets/scripts/bundles/definirsenha.js",
+      "sources": [
+        [
+          "/assets/scripts/pages/definirsenha/"
+        ]
+      ]
+    }
+  }
+]

@@ -1,0 +1,360 @@
+﻿@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    /*min-height: 100%;*/
+}
+
+body {
+    /*min-height: 100dvh;*/
+    overflow-x: hidden;
+}
+
+html, body {
+    font-family: "Montserrat", sans-serif;
+}
+
+body {
+    text-align: center;
+    margin-top: 20px;
+    background-color: #f0f0f0;
+}
+
+.nps-content {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+header {
+}
+
+main {
+    margin: 20px auto;
+    border-top: 5px solid orange;
+    border-bottom: 1px solid orange;
+    padding: 20px;
+    margin-bottom: 10px;
+}
+
+footer {
+    margin-bottom: 20px;
+}
+
+.logo {
+    max-height: 150px;
+    max-width: 300px;
+}
+
+.botoes {
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.cssbuttons-io-button, .cssbuttons-io-button-rev {
+    background: blue;
+    color: white;
+    font-family: inherit;
+    padding: 0.35em;
+    padding-left: 1.2em;
+    font-size: 15px;
+    font-weight: 500;
+    border-radius: 0.9em;
+    border: none;
+    letter-spacing: 0.05em;
+    display: flex;
+    align-items: center;
+    box-shadow: inset 0 0 1.6em -0.6em #714da6;
+    overflow: hidden;
+    position: relative;
+    height: 2.8em;
+    cursor: pointer;
+    width: 150px;
+    margin: 10px 10px;
+}
+
+.cssbuttons-io-button {
+    padding-right: 3.3em;
+}
+
+.cssbuttons-io-button-rev {
+    padding-left: 3.3em;
+}
+
+    .cssbuttons-io-button .icon, .cssbuttons-io-button-rev .icon {
+        background: white;
+        position: absolute;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 2.2em;
+        width: 2.2em;
+        border-radius: 0.7em;
+        box-shadow: 0.1em 0.1em 0.6em 0.2em #7b52b9;
+        transition: all 0.3s;
+    }
+
+.cssbuttons-io-button .icon {
+    margin-left: 1em;
+    right: 0.3em;
+}
+
+.cssbuttons-io-button-rev .icon {
+    position: absolute;
+    margin-right: 1em;
+    left: 0.3em;
+}
+
+
+
+.cssbuttons-io-button:hover .icon, .cssbuttons-io-button-rev:hover .icon {
+    width: calc(100% - 0.6em);
+}
+
+.cssbuttons-io-button .icon svg, .cssbuttons-io-button-rev .icon svg {
+    width: 1.1em;
+    transition: transform 0.3s;
+    color: #7b52b9;
+}
+
+.cssbuttons-io-button-rev .icon svg {
+}
+
+.cssbuttons-io-button:hover .icon svg, .cssbuttons-io-button-rev:hover .icon svg {
+    transform: translateX(0.1em);
+}
+
+.cssbuttons-io-button:active .icon, .cssbuttons-io-button-rev:active .icon {
+    transform: scale(0.95);
+}
+
+.descricao {
+    text-align: left;
+    margin-bottom: 60px;
+}
+
+
+input[type="text"], input[type="date"], input[type="time"] {
+    font-size: 1.5rem;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    padding: .5rem;
+    margin-bottom: 40px;
+    width: 100%;
+    outline: 1px solid #999;
+}
+
+input[type="date"] {
+    width: 200px;
+}
+
+input[type="time"] {
+    width: 130px;
+}
+
+textarea {
+    font-size: 1rem;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    padding: .5rem;
+    margin-bottom: 40px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 100%;
+    outline: 1px solid #999;
+    min-height: 150px;
+}
+
+.disabled {
+    pointer-events: none;
+}
+
+.cssbuttons-io-button.disabled {
+    background: #ccc !important;
+    box-shadow: none;
+}
+
+    .cssbuttons-io-button.disabled .icon {
+        box-shadow: none;
+    }
+
+    .cssbuttons-io-button.disabled svg {
+        color: #ccc
+    }
+
+footer {
+    color: #999;
+    font-size: .85rem;
+    font-style: italic;
+}
+
+.options {
+    text-align: left;
+    display: inline-block;
+}
+
+    .options .opt-form {
+        margin-bottom: 10px;
+    }
+
+.num-opt {
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: white;
+    text-align: center;
+    padding: 10px;
+    display: inline-block;
+    width: 40px;
+    margin-right: 10px;
+    margin-bottom: 10px;
+}
+
+    .num-opt:hover {
+        background-color: aquamarine;
+    }
+
+    .num-opt:active, .num-opt.active {
+        background-color: aquamarine;
+    }
+
+.star-rating {
+    display: inline-flex;
+    gap: 8px;
+    user-select: none;
+}
+
+.star-rating {
+    display: inline-flex;
+    flex-direction: row-reverse;
+    gap: 8px;
+    user-select: none;
+}
+
+.star {
+    cursor: pointer;
+    width: 32px;
+    height: 32px;
+}
+
+.star-icon {
+    width: 100%;
+    height: 100%;
+    fill: transparent;
+    stroke: #FFC107;
+    stroke-width: 1.5;
+}
+
+.star.filled .star-icon {
+    fill: #FFC107;
+}
+
+.star:focus-visible {
+    outline: 2px solid #FFC107;
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+/* --- Estado hover --- */
+.star-rating:hover .star .star-icon {
+    fill: transparent; /* zera o ativo */
+}
+
+.star-rating:hover .star:hover .star-icon,
+.star-rating:hover .star:hover ~ .star .star-icon {
+    fill: #FFC107; /* hover + todas anteriores */
+}
+
+/* --- Estado ativo (só aparece quando não está em hover) --- */
+.star-rating:not(:hover) .star.active .star-icon,
+.star-rating:not(:hover) .star.active ~ .star .star-icon {
+    fill: #FFC107;
+}
+
+img {
+    max-width: 100%;
+}
+
+.etp-img {
+    margin-top: -20px;
+}
+
+.d-none {
+    display: none;
+}
+
+#Fim {
+    min-height: 50vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+
+@media (max-width: 800px) {
+    html, body {
+        min-height: auto;
+        width: 100%;
+        margin: 0;
+    }
+
+    .nps-content {
+        max-width: 100%;
+        font-size: 1rem;
+    }
+
+        .nps-content p {
+            margin-bottom: 1rem;
+        }
+
+    .logo {
+        max-width: 180px;
+        max-height: 180px;
+        margin: 20px auto;
+    }
+
+    main {
+        margin: 12px auto;
+    }
+
+    input[type="text"] {
+        width: 100%;
+    }
+
+    .cssbuttons-io-button, .cssbuttons-io-button-rev {
+        width: 100%;
+        max-width: 150px;
+    }
+
+    img, svg, video, canvas {
+        max-width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    .botoes {
+        padding: 0;
+    }
+
+        .botoes button {
+            font-size: .825rem;
+        }
+
+    .descricao {
+        margin-bottom: 40px;
+    }
+
+    .options, .star-rating {
+        margin-bottom: 20px;
+    }
+
+    .opts-num {
+        width: 290px;
+        margin: 0 auto;
+        margin-bottom: 20px;
+    }
+}

@@ -1,0 +1,265 @@
+﻿@page "/campanha/{CampanhaID:int}/disparo/criar"
+@model ANPS.Site.Pages.Admin.CriarDisparoModel
+@{
+    Layout = "/pages/Shared/_Layout.cshtml";
+}
+@section scripts {
+    <bundle name="Criar Disparo" />
+    <script type="application/json" id="JsonTemplates">
+        @Html.Raw(Model.JsonTemplates)
+    </script>
+}
+@section modals {
+
+    <modal-win class="modal fade" id="ModalErroArquivoWPP" data-bs-backdrop="static" tabindex="-1" style="display:none">
+        <div class="modal-dialog modal-dialog-centered  modal-dialog-scrollable modal-sm">
+            <div class="modal-content rounded">
+
+                <div class="modal-header">
+                    <h5 class="modal-title">Erro processando o arquivo</h5>
+                    <button class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body pb-2 text-center">
+                    <h5 class="js-erro-arquivowpp-titulo text-danger">Erro Ocorrido</h5>
+
+                    <p class="mb-0">Não foi possível processar o arquivo</p>
+
+                    <div id="ErroCsvInfo">
+                        <p>As seguintes regras do arquivo CSV devem ser seguidas:</p>
+
+                        <div class="alert alert-danger alert-dismissible fade show">
+                            <ul class="text-start lh-1rem">
+                                <li class="mb-2">O arquivo CSV deve usar o separador de vírgula;</li>
+                                <li class="mb-2">O primeiro campo é obrigatóriamente deve ser do telefone;</li>
+                                <li class="mb-2">Os demais campos devem corresponder a quantidade de variáveis contidas no template</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div id="ErroXlsInfo">
+                        <p>As seguintes regras do arquivo XLS devem ser seguidas:</p>
+
+                        <div class="alert alert-danger alert-dismissible fade show">
+                            <ul class="text-start lh-1rem">
+                                <li class="mb-2">O nome da coluna de telefones deve ser <span class="fw-semibold">Telefone</span> e deve obrigatóriamente existir no arquivo</li>
+                                <li class="mb-2">Os demais campos devem corresponder a quantidade de variáveis contidas no template e devem iniciar pelo sufixo  <span class="fw-semibold">Var-</span> seguido do número da varíavel.<br /> Exemplo: Var-1 | Var-2 | Var-3...</li>
+                                <li class="mb-2">Atente-se as letras maiúsculas e minúsculas nos nomes dos campos, elas fazem diferença.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-light btn-sm" data-bs-dismiss="modal">Fechar</button>
+                </div>
+
+            </div>
+        </div>
+        <!-- Templates do Modal -->
+    </modal-win>
+
+}
+<div id="MainMultiView" class="js-multiview h-100">
+    <div class="js-view" id="MVMain_ImportarTabela">
+        <div class="row">
+            <div class="col-4 offset-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h6 class="mb-0">Importar tabela de dados</h6>
+                    </div>
+                    <div class="card-body pb-0" id="WPPVForm">
+
+                        @if (Model.TemplatesWppOk)
+                        {
+
+                            <div class="alert alert-primary border-0 show">
+                                <span class="fw-semibold">Importação!</span>
+                                <p>Crie o disparo de WhatsApp.</p>
+                            </div>
+
+                            <div class="mb-3">
+
+                                <label class="form-label">Templates:</label>
+                                <div class="input-group select2-grp-fix">
+                                    <select class="form-select" id="CmbTemplatesWpp" required>
+                                        <webcontrol webcontrol="@Model.TemplatesOptions" />
+                                    </select>
+                                    <button class="ladda-button btn btn-light js-spin-button" id="BtnAtualizarTemplates" data-style="zoom-in">
+                                        Atualizar
+                                    </button>
+                                </div>
+
+                                <div class="alert bg-light alert-dismissible fade show border d-none mt-3">
+                                    <span id="TemplatePreview"></span>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Agendamento:</label>
+                                <div class="input-group">
+                                    <input type="date" id="TxtDataAgendamento" data-erro-feedback="#FeedBackAgendamento" class="form-control">
+                                    <input type="time" id="TxtHoraAgendamento" data-erro-feedback="#" class="form-control">
+                                    <span class="input-group-text form-switch">
+                                        <span class="me-2">Envio Imediato:</span>
+                                        <input type="checkbox" class="form-check-input m-0" id="ChkEnvioImediato" checked>
+                                    </span>
+                                </div>
+                                <div id="FeedBackAgendamento" class="d-none">
+                                </div>
+
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Tipo de arquivo:</label>
+                                <select class="form-select" id="CmbTipoArquivoWpp" required>
+                                    <option data-nulloption="true">Selecione</option>
+                                    <option data-mime="text/csv" value="csv">Arquivo CSV</option>
+                                    <option data-mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel" value="xls">Planilha do Excel (XLS, XLSX)</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-3 d-none" id="WppImportWrap">
+                                <label class="form-label">Arquivo de dados:</label>
+                                <input type="file" class="form-control" id="WppArquivo" required>
+                            </div>
+
+                        }
+                        else
+                        {
+                            <h4 class="text-center">
+                                <i class="fa-light fa-octagon-xmark fa-3x d-block"></i>
+                                Não há templates disponíveis!
+                            </h4>
+
+                            <div class="alert alert-warning border-0 alert-dismissible fade show">
+                                <span class="fw-semibold">Defina os templates de WhatsApp!</span>
+                                <p>Para disparo é preciso ter templates que sigam as seguintes regras:</p>
+                                <ul>
+                                    <li>Iniciar o nome com o prefixo <strong>NPS_</strong></li>
+                                    <li>Ser do tipo <strong>Text</strong></li>
+                                    <li>Ser aprovado pelo meta</li>
+                                    <li>Ser ativo no sistema Omnichannel</li>
+                                    <li>
+                                        Ter um botão CTA tipo link apontando para: <strong>@Model.NPSLinkPrefixo{{1}}</strong>
+                                    </li>
+                                </ul>
+                            </div>
+                        }
+
+
+                    </div>
+
+
+
+                    @if (Model.TemplatesWppOk)
+                    {
+
+                        <div class="card-footer text-end">
+                            <button class="ladda-button btn btn-sm btn-primary js-spin-button" data-style="zoom-in" id="btnImportar">
+                                Importar Dados
+                            </button>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <div class="js-view d-none" id="MVMain_ResumoDisparo">
+
+        <div class="row">
+            <div class="col-4 offset-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h6 class="mb-0">
+                            <a href="#" id="LnkRefazer">
+                                <i class="fa-solid fa-chevron-left me-2"></i>
+                            </a>
+                            Resumo do disparo
+                        </h6>
+                    </div>
+
+
+                    <ul class="list-group list-group-flush dados-resumo">
+                        <li class="list-group-item d-flex align-items-center justify-content-between">
+                            <div class="d-flex">
+                                <a href="#" id="LnkDownloadLinhasValidas"><i class="fa-solid fa-download me-2"></i></a>
+                                <div class="d-flex align-items-center gap-2 text-success">
+                                    <span>Linhas válidas</span>
+                                </div>
+                            </div>
+                            <span class="badge bg-success text-success-emphasis fs-6" id="QuantLinhasValidas">0</span>
+                        </li>
+
+                        <li class="list-group-item d-flex align-items-center justify-content-between">
+                            <div class="d-flex">
+                                <a href="#" id="LnkDownloadLinhasInvalidas"><i class="fa-solid fa-download me-2"></i></a>
+                                <div class="d-flex align-items-center gap-2 text-danger">
+                                    <span>Linhas inválidas</span>
+                                </div>
+                            </div>
+                            <span class="badge bg-danger text-danger-emphasis fs-6" id="QuantLinhasInvalidas">0</span>
+                        </li>
+
+                        <li class="list-group-item d-flex align-items-center justify-content-between">
+                            <div class="d-flex align-items-center gap-2 text-secondary">
+                                <span class="span-l-27">Linhas vazias</span>
+                            </div>
+                            <span class="badge bg-light text-body fs-6" id="QuantLinhasVazias">0</span>
+                        </li>
+                    </ul>
+
+
+                    <div class="card-body border-top">
+                        <h5 class="card-title">Resumo informativo</h5>
+                        <p class="card-text">Após os processamento dos disparos, os envios serão efetuados com as seguintes características:</p>
+                    </div>
+
+                    <ul class="list-group list-group-flush border-top">
+                        <input type="hidden" id="HdlfCampanhaID" value="@Model.CampanhaID" />
+                        @if (Model.ContenDadosCampanha)
+                        {
+                            <li class="list-group-item d-flex">
+                                <span class="fw-semibold">Campanha:</span>
+                                <div class="ms-auto"><a href="/campanha/@Model.Campanha.RegistroID" target="_blank">@Model.Campanha.Nome</a></div>
+                            </li>
+                        }
+                        <li class="list-group-item d-flex">
+                            <span class="fw-semibold">Arquivo:</span>
+                            <div class="ms-auto" id="NomeArquivo">Nome do Arquivo.xlsx</div>
+                        </li>
+                        <li class="list-group-item d-flex">
+                            <span class="fw-semibold">Agendamento:</span>
+                            <div class="ms-auto" id="Agendamento">Imediato</div>
+                        </li>
+                        <li class="list-group-item d-flex">
+                            <span class="fw-semibold">Canal:</span>
+                            <div class="ms-auto">
+                                <i class="fa-brands fa-whatsapp me-1 text-success"></i>
+                                WhatsApp
+                            </div>
+                        </li>
+                        <li class="list-group-item d-flex">
+                            <span class="fw-semibold">Template:</span>
+                            <div class="ms-auto" id="NomeTemplate">Nome do Template</div>
+                        </li>
+                    </ul>
+
+                    <div class="card-footer border-top ">
+
+                        <button class="ladda-button btn btn-primary js-spin-button w-100" id="BtnProcessarDisparos" data-style="zoom-in">
+                            Processar Disparos
+                            <i class="fa-regular fa-send ms-2"></i>
+                        </button>
+                    </div>
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+</div>

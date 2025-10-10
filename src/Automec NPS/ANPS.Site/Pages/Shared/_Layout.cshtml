@@ -1,0 +1,213 @@
+﻿@model ANPS.Site.Core.Pages.AuthPage
+@{
+    Layout = "/Pages/Shared/_Html.cshtml";
+}
+@section scripts {
+    <!--Asserts De Página-->
+    @await RenderSectionAsync("Scripts", required: false)
+}
+
+<!-- 4 columns layout -->
+<body>
+
+    <!-- Main navbar -->
+    <div class="navbar navbar-expand-lg navbar-dark navbar-static">
+        <div class="container-fluid">
+            <div class="navbar-brand flex-1 flex-lg-0">
+                <a href="/" class="d-inline-flex align-items-center">
+                    <img src="/assets/images/logo-inv.png" alt="">
+                </a>
+            </div>
+            <ul class="nav flex-row justify-content-end order-1 order-lg-2">
+                <li class="nav-item nav-item-dropdown-lg dropdown ms-lg-2 ">
+                    <a href="#" class="navbar-nav-link align-items-center p-1 px-2 rounded-3" data-bs-toggle="dropdown">
+                        <i class="fa-solid fa-user fa-2x"></i>
+                        <div class="inline-block pt-2">
+                            <div class="mx-lg-2 my-0" style="line-height: 1rem;">@Model.Operador.Nome</div>
+                            <div class="mx-lg-2 my-0 fst-italic fs-sm">@Model.Cliente?.Nome</div>
+                        </div>
+                    </a>
+
+
+                    <div class="dropdown-menu dropdown-menu-end">
+                        @if (Model.EhMCA)
+                        {
+                            <a href="/auth/escoposel" class="dropdown-item">
+                                <i class="fa-solid fa-industry-windows me-2"></i>
+                                Alterar Cliente
+                            </a>
+                        }
+                        <a href="#" class="dropdown-item" id="LnkTrocaSenha">
+                            <i class="fa-solid fa-key me-2"></i>
+                            Trocar Senha
+                        </a>
+                        <hr class="m-2" />
+                        <a href="/login?action=logoff" class="dropdown-item">
+                            <i class="fa-solid fa-power-off me-2"></i>
+                            Fechar / Sair
+                        </a>
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+    </div>
+    <!-- /main navbar -->
+    <!-- Page content -->
+    <div class="page-content">
+
+        <!-- Main sidebar -->
+        <div class="sidebar sidebar-dark sidebar-main sidebar-expand-lg @(Model.MenuComprimido ? "sidebar-main-resized" : "")">
+            <div class="sidebar-content">
+                <div class="sidebar-section">
+                    <div class="sidebar-section-body d-flex justify-content-center">
+                        <h5 class="sidebar-resize-hide flex-grow-1 my-auto">Menu</h5>
+
+                        <div>
+                            <button type="button" class="btn btn-flat-white btn-icon btn-sm rounded-pill border-transparent sidebar-control sidebar-main-resize d-none d-lg-inline-flex">
+                                <i class="ph-arrows-left-right"></i>
+                            </button>
+
+                            <button type="button" class="btn btn-flat-white btn-icon btn-sm rounded-pill border-transparent sidebar-mobile-main-toggle d-lg-none">
+                                <i class="ph-x"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="sidebar-section">
+
+                    <webcontrol webcontrol="@Model.Menu" />
+
+                </div>
+            </div>
+        </div>
+        <!-- /main sidebar -->
+        @*         <!-- Secondary sidebar -->
+        <div class="sidebar sidebar-light sidebar-secondary sidebar-expand-lg">
+            ...
+        </div>
+        <!-- /secondary sidebar --> *@
+        <!-- Main content -->
+        <div class="content-wrapper">
+
+            <!-- Inner content -->
+            <div class="content-inner">
+
+                <!-- Page header -->
+                @if (IsSectionDefined("header"))
+                {
+                    @await RenderSectionAsync("header", required: false)
+                }
+                else
+                {
+
+                    <div class="page-header page-header-light shadow">
+
+                        <div class="page-header-content">
+                            <div class="page-title">
+                                <h5 class="mb-0">@ViewData["title"]</h5>
+                            </div>
+                        </div>
+
+                    </div>
+                }
+                <!-- /page header -->
+                <!-- Content area -->
+                <div class="content">
+                    @RenderBody()
+                </div>
+                <!-- /content area -->
+                <!-- Footer -->
+                @if (IsSectionDefined("footer"))
+                {
+                    @await RenderSectionAsync("footer", required: false)
+                }
+                else
+                {
+                    <div class="navbar navbar-sm navbar-footer border-top">
+                        <small class="text-mutted">
+                            @Model.APPNome -
+                            @if (DateTime.Now.Year > 2025)
+                            {
+                                <span>&copy; 2025  - @DateTime.Now.Year</span>
+                            }
+                            else
+                            {
+                                <span>&copy; 2025</span>
+                            }
+                            - Todos os direitos reservados
+                        </small>
+                    </div>
+
+                }
+
+
+                <!-- /footer -->
+
+            </div>
+            <!-- /inner content -->
+
+        </div>
+        <!-- /main content -->
+        @if (IsSectionDefined("RightSidebar"))
+        {
+            <!-- Right sidebar -->
+            <div class="sidebar sidebar-light sidebar-end sidebar-expand-lg">
+                @await RenderSectionAsync("RightSidebar", required: false)
+            </div>
+            <!-- /right sidebar -->
+        }
+
+
+    </div>
+    <!-- /page content -->
+    @section modals {
+        <!--Modais-->
+        <modal-win class="modal fade" id="ModalTrocarSenha" data-bs-backdrop="static" tabindex="-1" style="display:none">
+            <div class="modal-dialog modal-dialog-centered  modal-dialog-scrollable modal-sm">
+                <div class="modal-content rounded">
+
+                    <div class="modal-header">
+                        <h5 class="modal-title">Trocar Senha</h5>
+                        <button class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+
+                    <div class="modal-body">
+
+                        <form class="login-form" action="">
+
+                            <div class="text-center mb-3">
+                                <h5 class="mb-0" style="line-height:1rem;">Defina sua senha</h5>
+                                <span class="d-block text-muted">Informe uma nova senha:</span>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label mb-0" for="txtTrocaSenha">Senha</label>
+                                <input type="password" value="" class="form-control" id="txtTrocaSenha" data-validator="senha" required autofocus />
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label mb-0" for="txtTrocaSenhaConf">Confirme a senha</label>
+                                <input type="password" value="" class="form-control" id="txtTrocaSenhaConf" data-validator="ConfirmaSenha" data-input-validator-senha-control="txtTrocaSenha" required />
+                            </div>
+
+                            <div class="mb-3">
+                                <button type="button" class="ladda-button btn btn-sm btn-primary js-spin-button d-block w-100" id="BtnAlterarTrocaSenha" data-style="zoom-in">
+                                    <i class="Icone me-2"></i>
+                                    Alterar a Senha
+                                </button>
+                            </div>
+
+                        </form>
+
+                    </div>
+
+                </div>
+            </div>
+            <!-- Templates do Modal -->
+        </modal-win>
+        @await RenderSectionAsync("modals", required: false)
+    }
+
+</body>
+<!-- /4 columns layout -->

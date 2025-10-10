@@ -1,0 +1,139 @@
+﻿@page "/campanha/criar"
+@using Pnukee.Framework.Net.Utils
+@model ANPS.Site.Pages.Admin.CriarCampanhaModel
+@{
+    Layout = "/pages/Shared/_Layout.cshtml";
+}
+@section scripts {
+    <bundle name="Criar Campanha" />
+}
+
+
+<div id="MainMultiView" class="h-100">
+
+    <div class="js-view" id="MVMain_Pesquisa">
+        <div class="row">
+
+            <div class="col-4 offset-4">
+
+                <div class="card">
+                    <div class="card-header">
+                        <h6 class="mb-0">Seleção da Pesquisa</h6>
+                    </div>
+
+                    <div class="card-body">
+
+                        @if (Model.Pesquisas.SafeAny())
+                        {
+
+                            <div class="alert alert-warning">
+                                <span class="fw-semibold d-block mb-2">Atenção!</span> Escolha corretamente a pesquisa, ela <span class="fw-semibold">não podera ser trocada</span> após a criação da campanha.
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Selecione a pesquisa da campanha:</label>
+                                <select id="CmbPesquisa" data-placeholder="Selecione uma pesquisa" class="form-control form-control-lg select" data-container-css-class="select-lg">
+                                    <webcontrol webcontrol="@Model.PesquisasOptions" />
+                                </select>
+
+                            </div>
+                        } else
+                        {
+                            <div class="d-flex justify-content-center align-items-center flex-column">
+                                <i class="fa-light text-danger fa-ban-parking fa-4x d-block "></i>
+                                <div class="text-danger">Não há nenhuma pesquisa disponível</div>
+                                <a class="btn btn-primary mt-3" href="/pesquisas/">Criar Pesquisa</a>
+                            </div>
+                        }
+
+
+
+                    </div>
+
+                    @if (Model.Pesquisas.SafeAny())
+                    {
+                        <div class="card-footer">
+
+                            <div class="d-flex justify-content-between">
+                                <a href="/pesquisas"><i class="fa-light fa-plus me-2"></i>Criar Pesquisa</a>
+                                <button class="btn btn-primary btn-sm disabled" id="BtnSelPesquisa">Continuar <i class="fa-light fa-right ms-2"></i></button>
+                            </div>
+
+                        </div>
+                    }
+                </div>
+
+
+            </div>
+
+        </div>
+    </div>
+    <div class="js-view d-none" id="MVMain_Campanha">
+
+        <div class="row">
+
+            <div class="col-4 offset-4">
+
+                <div class="card">
+                    <div class="card-header">
+                        <h6 class="mb-0">Cadastro de Campanha</h6>
+                    </div>
+                    <div class="card-body" id="VForm">
+                        <div class="mb-3">
+                            <label class="form-label">Pesquisa</label>
+
+                            <div class="input-group">
+                                <input type="text" class="form-control" id="txtNomePesquisa" required readonly>
+                                <button class="btn btn-light" type="button" id="BtnAlterarPesquisa">Alterar</button>
+                            </div>
+                        </div>
+
+
+                        <div class="mb-3">
+                            <label class="form-label">Nome da campanha:</label>
+                            <input type="text" class="form-control" id="txtNome" required placeholder="Nome da campanha">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Descrição:</label>
+                            <textarea rows="3" cols="3" class="form-control" id="txtDescricao" required placeholder="Informe a descrição da campanha"></textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Estabelecimento:</label>
+                            <select id="cmbEstabelecimentos" class="form-select" required>
+                                <webcontrol webcontrol="@Model.EstabelecimentOptions" />
+                            </select>
+                        </div>
+
+                        <div class="mb-3 d-none" id="DptosWrap">
+                            <label class="form-label">Departamento:</label>
+                            <select id="cmbDepartamentos" class="form-select" required>
+                                <option data-nulloption="true">Selecione</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Validade:</label>
+                            <input type="date" id="TxtValidade" min="@DateTime.Now.ToString("yyyy-MM-dd")" class="form-control" placeholder="Nome da campanha">
+                        </div>
+
+                    </div>
+
+                    <div class="card-footer">
+
+                        <div class="text-end">
+                            <button class="ladda-button btn btn-sm btn-primary js-spin-button" id="BtnCriarCampanha" data-style="zoom-in">
+                                <i class="fa-light fa-plus me-2"></i>
+                                Criar Campanha
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>

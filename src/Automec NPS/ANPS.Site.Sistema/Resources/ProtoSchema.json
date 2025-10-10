@@ -1,0 +1,36 @@
+{
+    "$schema": "http://json-schema.org/draft-06/schema#",
+    "type": "object",
+    "properties": {
+        "proto": {
+            "type": "string",
+            "const": "PNKProto"
+        },
+        "version": {
+            "type": "integer",
+            "const": 1
+        },
+        "success": {
+            "type": "boolean"
+        },
+        "payload": {
+            "anyOf": [
+                {
+                    "type": "object",
+                    "additionalProperties": true
+                },
+                {
+                    "type": "array",
+                    "items": {}
+                }
+            ]
+        }
+    },
+    "additionalProperties": false,
+    "required": [
+        "proto",
+        "version",
+        "success",
+        "payload"
+    ]
+}

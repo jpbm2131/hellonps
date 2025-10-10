@@ -1,0 +1,129 @@
+﻿@page
+@model ANPS.Site.Pages.Admin.UsuariosModel
+@{
+    Layout = "/pages/Shared/_Layout.cshtml";
+}
+@section scripts {
+    <bundle name="Usuarios" />
+}
+
+<div class="row mh-100">
+    <div class="col-4 mh-100">
+        <div class="card mh-100">
+            <div class="card-header d-flex align-items-center py-0">
+                <h6 class="py-3 mb-0">Usuários do sistema</h6>
+                <div class="ms-auto my-auto">
+                    <button class="btn btn-xsm btn-primary" id="BtnNovo">
+                        <i class="fal fa-plus me-2"></i>
+                        Adicionar Novo
+                    </button>
+                </div>
+            </div>
+            <webcontrol webcontrol="@Model.GridOperadores" id="GridOperadores" />
+        </div>
+    </div>
+    <div class="col-8 mh-100">
+        <div class="card mh-100 m-0">
+            <div class="mh-100 flex-1" id="MVMain">
+                <div class="js-view active mh-100 flex-1" id="MView_Empty">
+
+                    <div>
+                        <i class="fa-solid fa-arrow-pointer fa-3x"></i>
+                        <h3>Selecione um usuário para editar</h3>
+                    </div>
+
+                </div>
+
+                <div class="js-view" style="display: none;" id="MView_Form">
+                    <div class="card-header py-0" id="FormCardHeader">
+                        <h6 class="mb-0 py-3"></h6>
+                    </div>
+                    <div class="card-body" id="VForm">
+
+                        <div class="mb-2">
+                            <label class="form-label mb-1" for="TxtNome">Nome:</label>
+                            <input type="text" class="form-control" id="TxtNome" required>
+                        </div>
+
+                        <div class="mb-2">
+                            <label class="form-label mb-1" for="TxtEmail">E-mail:</label>
+
+                            <div class="input-group">
+                                <input type="email" class="form-control" id="TxtEmail" required data-ignorar-id="0" data-validator="username" data-erro-feedback="#UsernameFeedback" placeholder="Informe o e-mail que será usado para acesso">
+                                <span class="input-group-text form-switch">
+                                    <div class="form-check form-switch">
+                                        <input type="checkbox" class="form-check-input" id="chkBloqueado" data-validator="none">
+                                        <label class="form-check-label" for="chkBloqueado">Bloqueado</label>
+                                    </div>
+                                </span>
+                            </div>
+                            <div id="UsernameFeedback" class="d-none"></div>
+
+                        </div>
+
+                        <div class="mb-2 col-4">
+                            <label class="form-label mb-1" for="CmbClasseDeAcesso">Classe de acesso:</label>
+                            <select class="form-select" id="CmbClasseDeAcesso" required>
+                                @Html.Raw(Model.ComboClassesOptions);
+                            </select>
+                        </div>
+
+                    </div>
+                    <div class="card-header pb-2">
+                        <h6 class="mb-0">Permissões</h6>
+                    </div>
+
+                    <div class="card-body">
+                        <webcontrol webcontrol="@Model.Permissoes" />
+                    </div>
+
+                    <div class="card-header pb-2 pt-0">
+                        <h6 class="mb-0">Proibições</h6>
+                    </div>
+                    <div class="alert alert-danger alert-dismissible fade show m-3 mb-0">
+                        <span class="fw-semibold">Atenção:</span> As proibições tem prioridade sobre as permissões!
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+
+
+                    <div class="card-body">
+                        <webcontrol webcontrol="@Model.Proibicoes" />
+                    </div>
+
+                    <div class="card-footer" id="FormFooter">
+                        <div class="js-editing d-flex justify-content-between d-none">
+                            <a href="#" class=" btn btn-sm btn-warning" id="LnkCancelForm">Finalizar Edição</a>
+                            <button class="ladda-button btn btn-sm btn-primary js-spin-button" id="BtnSalvar" data-style="zoom-in">
+                                Concluir Cadastro
+                            </button>
+                        </div>
+                        <div class="js-viewing d-flex justify-content-between d-none">
+                            <span></span>
+                            <button class="btn btn-sm btn-primary" id="BtnEditar" data-style="zoom-in">
+                                Iniciar Edição
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+<template id="TmplOperadorGridRow">
+
+    <tr data-id="0">
+        <td>
+            <div>
+                <div class="avatar rounded-circle me-2 text-center js-avatar">
+                    <i class="ph ph-user"></i>
+                </div>
+                <span class="nome js-nome">Nome</span>
+            </div>
+        </td>
+        <td><span class="badge badge-ca js-classe-acesso">Tecnico</span></td>
+        <td></td>
+    </tr>
+
+</template>

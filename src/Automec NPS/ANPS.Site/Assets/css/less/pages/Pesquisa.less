@@ -1,0 +1,241 @@
+@import ".\\Icones";
+@import "..\\Overrides\\CKEditor";
+
+.etapa-icon{
+	vertical-align: middle;
+}
+.icon-resposta-curta{
+	.icon(144,0, 10 , 0);
+}
+.icon-resposta-longa{
+	.icon(162,0, 3 , 0);
+}
+.icon-escolha-unica{
+	.icon(167,0, 5 , -3);
+	zoom: 80%;
+}
+.icon-multipla-escolha{
+	.icon(94,0, 11 , -4);
+	zoom: 80%;
+}
+.icon-lista-suspensa{
+	.icon(9 , 0, 2 , -4);
+	zoom: 80%;
+}
+.icon-pontuacao{
+	.icon(3 , 1, 1 , -3);
+	zoom: 85%;
+}
+.icon-classificacao{
+	.icon(23,0, 3 , -4);
+	zoom: 80%;
+}
+.icon-texto{
+	.icon(163,1, 4 , -3);
+	zoom: 80%;
+}
+.icon-imagem{
+	.icon(182,0, 4 , -3);
+	zoom: 80%;
+}
+.icon-data{
+	.icon(16,0, 4 , -3);
+	zoom: 80%;
+}
+.icon-hora{
+	.icon(165,2, 4 , -3);
+	zoom: 80%;
+}
+#BtnAddEtapa{
+	&:after{
+		display: none;
+	}
+}
+#EtapasContainer{
+
+	.etapa-snippet{
+		display: flex;
+		justify-content: space-between;
+		
+		padding: var(--spacer-2) 0;
+		border-bottom: 1px solid var(--border-color);
+
+		.handle{
+			margin-right: var(--spacer-2);
+			padding-top: 3px;
+			flex-shrink: 1;
+			i{
+				font-size: 18px;
+				color: #666;
+			}
+		}
+		.body{
+			flex: 1;
+		}
+
+		.view{
+			display: flex;
+			align-items: center;
+		}
+	}
+
+	.tipo-etapa{
+		display: flex;
+		align-items: center;
+		margin-top: -5px;
+		opacity: .5;
+	}
+}
+.dropdown-item{
+	padding: 0 var(--spacer-2);
+}
+
+//====================== Etapas
+
+.etapa-opt-line{
+	display: flex;
+	justify-content: space-between;
+
+	.opt-form{
+		flex: 1;
+	}
+	.opt-actions{
+		padding-left: var(--spacer);
+		.act-icon{
+			font-size: 1.25rem;
+		}
+		.dropdown-menu{
+			i{
+				width: 14px;
+			}
+		}
+	}
+
+	label{
+		width: 100%;
+		padding-right: var(--spacer);
+		outline: none;
+		border-bottom: 1px solid transparent;
+
+		&:focus, :focus-visible, :focus-within{
+			border-color: var(--primary);
+		}
+	}
+}
+
+#EtapaTitulo{
+	
+	border-bottom: 1px solid transparent;
+	width: 100%;
+	padding-right: var(--spacer);
+
+	&:focus, :focus-visible, :focus-within{
+		outline: none;
+		border-color: var(--primary);
+	}
+
+}
+.mvprops_noprops{
+	&>div{
+		color: #B0B0B0;
+		height: 250px;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;	
+	}
+}
+.ck-invalido{
+	border-color: red !important;
+}
+.ck-valido {
+	border-color: var(--success) !important;
+}
+.etapa-snippet{
+	cursor: pointer;
+	.view{
+		visibility: hidden;
+	}
+	&.active{
+		cursor: default;
+		pointer-events: none;
+		.view{
+			visibility: visible;
+		}
+	}
+}
+.icon-delete{
+	color:red;
+}
+
+.del-nao-permitido{
+	.lnk-del{
+		pointer-events: none;
+		.icon-delete{
+			color: #f0f0f0;
+		}
+	}
+}
+.handle{
+	cursor: grab;
+}
+#ImgPreviewWrap{
+	margin: 0 auto;
+}
+.img-preview, #ImgPreviewWrap{
+	width: 300px;
+	height: 300px !important;
+	max-height: 300px;
+	object-fit: contain;
+}
+.gu-mirror{
+	display: none;
+}
+#IFramePreview{
+	width: 100%;
+	height: 70vh;
+
+	&.mobile{
+		width: 360px;
+		height: 70vh;
+		margin: 0 auto;
+		border-left: 1px solid #ccc;
+		border-right: 1px solid #ccc;
+	}
+}
+#ImgLogoWrap{
+	text-align: center;
+}
+.view-sel-area{
+	background-color: white;
+	border-bottom: 1px solid var(--border-color);
+	padding: var(--spacer-2);
+	display: flex;
+}
+.preview-sel{
+	pointer-events: none;
+	color: red;
+}
+.editable {
+	position: relative; /* necessário para posicionar o ícone */
+	cursor: pointer;    /* já indica interatividade */
+	transition: padding-left .5s;
+	&:hover{
+		padding-left: 22px;
+
+		&:before{
+			content: "✏️"; /* ícone de lápis */
+			position: absolute;
+			top: 50%;
+			left: 0;
+			transform: translateY(-50%) scaleX(-1);
+			font-size: 14px; /* ajuste conforme desejar */
+			pointer-events: none; /* não bloqueia clique */
+		}
+	}
+
+}
+
+#MdlPreview{
+	z-index: 5000 !important;
+}

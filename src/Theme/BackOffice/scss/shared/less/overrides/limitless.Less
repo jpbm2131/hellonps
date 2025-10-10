@@ -1,0 +1,67 @@
+.js-validacao-feedback{
+	margin-top: 0;
+}
+.btn-xsm{
+	.ladda-spinner {
+		transform: scale(0.5) !important;
+	}
+}
+.btn-sm{
+	.ladda-spinner {
+		transform: scale(0.8) !important;
+	}
+}
+
+.pagination{
+	.page-item-div{
+		display: flex;
+		align-items: center
+	}
+	.page-item{
+		.page-link{
+			cursor: default;
+		}
+		&:hover{
+			.page-link{
+				color: red;
+			}
+		}
+		&.active{
+			pointer-events: none;
+		}
+	}
+}
+.fancytree-hide{
+	display: none;
+}
+.validacao-feedback{
+	margin-top: 2px;
+}
+.disabled{
+	button{
+		cursor: not-allowed;
+	};
+	a{
+		pointer-events: none;
+		color: rgba(var(--body-color-rgb),.5)!important;
+	}
+}
+a{
+	&.disabled{
+		pointer-events: none;
+		color: rgba(var(--body-color-rgb),.5)!important;
+	}
+}
+.nav-sidebar {
+	.nav-link {
+		i {
+			margin-top: 0.22rem;
+		}
+	}
+}
+modal-win{
+	.card, .card-body{
+		// --card-cap-color: #ff0000;
+		// color: var(--modal-color);
+	}
+}

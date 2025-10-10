@@ -1,0 +1,70 @@
+﻿@page "/auth/definirsenha"
+@model ANPS.Site.Pages.Auth.DefinirSenhaModel
+@{
+    Layout = "/Pages/Shared/_Html.cshtml";
+}
+@section scripts {
+    <bundle name="DefinirSenha" />
+}
+
+<div class="page-content">
+
+    <!-- Main content -->
+    <div class="content-wrapper">
+
+        <!-- Inner content -->
+        <div class="content-inner">
+
+            <!-- Content area -->
+            <div class="content d-flex justify-content-center align-items-center">
+
+
+                <form class="login-form" action="">
+                    <div class="card mb-0">
+                        <div class="card-body">
+                            <div class="text-center mb-3">
+                                <div class="d-inline-flex align-items-center justify-content-center mb-4 mt-2">
+                                    <img src="/Assets/images/logo.png" class="px-3" style="width: 100%; height: 150px;" alt="">
+                                </div>
+                                <h5 class="mb-0" style="line-height:1rem;">Defina sua senha</h5>
+                                <span class="d-block text-muted">Informe uma nova senha para continuar:</span>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label mb-0" for="txtSenha">Senha</label>
+                                <input type="password" value="" class="form-control" id="txtSenha" data-validator="senha" required autofocus />
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label mb-0" for="txtSenhaConf">Confirme a senha</label>
+                                <input type="password" value="" class="form-control" id="txtSenhaConf" data-validator="ConfirmaSenha" data-input-validator-senha-control="txtSenha" required />
+                            </div>
+
+                            <div class="mb-3">
+                                <button type="button" class="ladda-button btn btn-sm btn-primary js-spin-button d-block w-100" id="BtnAlterar" data-style="zoom-in">
+                                    <i class="Icone me-2"></i>
+                                    Alterar a Senha
+                                </button>
+                            </div>
+
+
+                        </div>
+                    </div>
+                </form>
+
+
+            </div>
+            <!-- /content area -->
+
+
+
+
+
+
+        </div>
+
+
+    </div>
+    <!-- /main content -->
+
+</div>

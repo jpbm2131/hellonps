@@ -1,0 +1,54 @@
+﻿@page "/campanhas"
+@model ANPS.Site.Pages.Admin.CampanhasModel
+@{
+    Layout = "/pages/Shared/_Layout.cshtml";
+}
+
+@section scripts {
+    <bundle name="Campanhas" />
+}
+
+@section header {
+    <div class="page-header page-header-light shadow">
+
+        <div class="page-header-content d-flex">
+            <div class="page-title">
+                <h5 class="mb-0">@ViewData["title"]</h5>
+            </div>
+            @if (Model.PermiteCriarCampanha)
+            {
+                <div class="my-auto ms-auto">
+                    <a class="btn btn-primary btn-sm" href="/campanha/criar"><i class="fa-light fa-plus me-2"></i> Criar Campanha</a>
+                </div>
+            }
+
+        </div>
+
+    </div>
+}
+
+@if (Model.ExibirNaoAssociadoDpto)
+{
+    <div class="row">
+        <div class="col-4"></div>
+        <div class="col-4">
+
+            <div class="card">
+                <div class="card-body text-center">
+                    <img src="/Assets/images/naoassociado.jpg" alt="" />
+                    <h2>Usuário não associado</h2>
+                    <div class="text-muted">Este usuário não está associado a nenhum departamento como operador ou gestor.</div>
+
+                </div>
+            </div>
+
+        </div>
+        <div class="col-4"></div>
+
+    </div>
+}
+else
+{
+    <webcontrol webcontrol="@Model.CardsCampanhas" />
+}
+

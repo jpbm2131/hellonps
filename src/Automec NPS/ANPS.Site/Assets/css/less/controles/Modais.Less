@@ -1,0 +1,31 @@
+modais-list{
+
+	display: block;
+
+	modal-win{
+		display: block;
+		min-width: 900px;
+	}
+
+}
+body{
+	&>div{
+		&:nth-child(1 of .modal-backdrop){z-index: 1000;}
+		&:nth-child(2 of .modal-backdrop){z-index: 1100;}
+		&:nth-child(3 of .modal-backdrop){z-index: 1200;}
+		&:nth-child(4 of .modal-backdrop){z-index: 1300;}
+		&:nth-child(5 of .modal-backdrop){z-index: 1400;}
+		&:nth-child(6 of .modal-backdrop){z-index: 1500;}
+	}
+	modais-list{
+		modal-win{		
+				&:nth-child(1 of .show){z-index: 1001;}
+				&:nth-child(2 of .show){z-index: 1101;}
+				&:nth-child(3 of .show){z-index: 1201;}
+				&:nth-child(4 of .show){z-index: 1301;}
+				&:nth-child(5 of .show){z-index: 1401;}
+				&:nth-child(6 of .show){z-index: 1501;}
+		}
+	}
+	
+}

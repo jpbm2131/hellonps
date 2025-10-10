@@ -1,0 +1,56 @@
+    @GaugeSz: 100px;
+    @GaugeInnerRatio: .8;
+
+    .gauge-container {
+            position: relative;
+            width: @GaugeSz;
+            height: @GaugeSz;
+        }
+
+        .gauge {
+            width: @GaugeSz;
+            height: @GaugeSz;
+            border-radius: 50%;
+            position: relative;
+            background: #e0e0e0;
+        }
+
+        /* Ajuste o valor aqui: de 0% (para -100) a 100% (para 100) */
+        /* Exemplo: 75 = 87.5% | 0 = 50% | -50 = 25% */
+        .gauge-fill {
+             width: @GaugeSz;
+            height: @GaugeSz;
+            border-radius: 50%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            background: conic-gradient(
+                from 0deg,
+                #27ae60 0deg 315deg,
+                #e0e0e0 315deg 360deg
+            );
+        }
+
+        .gauge-inner {
+            position: absolute;
+            width:  @GaugeSz * @GaugeInnerRatio;
+            height: @GaugeSz * @GaugeInnerRatio;
+            background: #f0f0f0;
+            border-radius: 50%;
+            top: @GaugeSz * .1;
+            left: @GaugeSz * .1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .gauge-value {
+            font-size: 30px;
+            font-weight: bold;
+            color: #27ae60;
+            line-height: 1;
+        }
+
+
+       

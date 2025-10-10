@@ -1,0 +1,61 @@
+﻿@page
+@model ANPS.Site.Pages.IndexModel
+@section scripts {
+    <bundle name="Index" />
+    <script type="application/json" id="GraphData">
+        @Html.Raw(Model.JsonGrafico)
+    </script>
+}
+@section header {
+}
+
+<div class="mx-3 my-2 wrap">
+
+    <h1 class="mb-4">Olá @Model.Sessao.Operador.Nome!</h1>
+
+    <section class="grid">
+
+        <article class="card sent">
+            <h3>Envios</h3>
+            <div class="kpi-value">@Model.Dados.Disparos.Disparos </div>
+        </article>
+
+        <article class="card partial">
+            <h3>Parciais</h3>
+            <div class="kpi-value">@Model.Dados.Disparos.Parciais</div>
+        </article>
+
+        <article class="card responded">
+            <h3>Completas</h3>
+            <div class="kpi-value">@Model.Dados.Disparos.Completadas</div>
+        </article>
+
+        <article class="card pending">
+            <h3>Pendentes</h3>
+            <div class="kpi-value">@Model.Dados.Disparos.Pendentes</div>
+        </article>
+
+        <article class="card chart">
+            <h3>NPS ao longo do tempo</h3>
+            <div id="ChartLongoTempo" class="w-100">
+            </div>
+        </article>
+
+        <article class="card gauge">
+
+            <div class="gauge-container">
+                <h3>NPS Geral</h3>
+                <div id="ChartNPSGeral">
+                </div>
+                <h3 class="gauge-header">Outliers</h3>
+            </div>
+            <div class="w-100 flex-1">
+                <webcontrol webcontrol="@Model.GridOutliers" />
+            </div>
+        </article>
+
+    </section>
+
+</div>
+
+

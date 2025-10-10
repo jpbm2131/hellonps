@@ -1,0 +1,236 @@
+.pnk-alert-overlay {
+
+    --overlay-background-color: rgba(0,0,0,0.29);
+
+    &*,:after,:before{
+        -webkit-box-sizing: border-box;
+        box-sizing: border-box;
+        text-decoration: none;
+        -webkit-touch-callout: none;
+        -moz-osx-font-smoothing: grayscale;
+        margin: 0;
+        padding: 0
+    }
+
+    background-color: var(--overlay-background-color);
+    width: 100%;
+    height: 100%;
+    -webkit-transition: all .1s ease-in;
+    transition: all .1s ease-in;
+    left: 0;
+    top: 0;
+    z-index: 10000;
+    position: fixed;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    -ms-flex-line-pack: baseline;
+    align-content: baseline;
+
+    .pnk-alert-container  {
+
+        --base-background-color: #fff;
+        --container-box-shadow: rgba(0,0,0,0.29) 0px 3px 8px 0px;
+
+        --font-size-m: 16px;
+        --font-size-s: 14px;
+        --font-weight-black: 900;
+        --font-weight-bold: 700;
+        --font-weight-medium: 500;
+        --font-weight-normal: 400;
+        --font-weight-light: 300;
+
+        background-color: var(--base-background-color);
+        border-radius: 10px;
+        width: 286px;
+        height: auto;
+        display: grid;
+        grid-template-rows: 1fr -webkit-max-content;
+        grid-template-rows: 1fr max-content;
+        -webkit-box-shadow: var(--container-box-shadow);
+        box-shadow: var(--container-box-shadow);
+
+        .pnk-alert-text-grid {
+
+            --title-color: #000;
+            --message-color: #000;
+
+            padding: 1rem;
+
+            .pnk-alert-text, .pnk-alert-title {
+                padding: 0 1rem;
+                width: 100%;
+                text-align: center;
+                line-height: normal
+            }
+
+            .pnk-alert-text {
+                color: var(--message-color);
+                font-weight: var(--font-weight-normal);
+                font-size: var(--font-size-s)
+            }
+        }
+
+        .pnk-alert-btn-grid{
+
+            --button-color: #4083ff;
+            --button-background-color: #fff;
+            --button-border-color: #e0e0e0;
+            --button-background-color-disabled: #f5f5f5;
+            --button-background-color-hover: #f5f5f5;
+            --button-box-shadow-active: inset 0 2px 0px 0px rgba(0,0,0,0.08);
+
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            border-radius: 0 0 10px 10px;
+            overflow: hidden;
+
+            &.pnk-alert-alert{
+                grid-template-columns: 1fr;
+            }
+
+            .pnk-alert-btn {
+                border-radius: 0 0 10px 0;
+                color: var(--button-color);
+                background-color: var(--button-background-color);
+                border: 0;
+                font-size: 1rem;
+                border-top: 1px solid var(--button-border-color);
+                cursor: pointer;
+                font-weight: var(--font-weight-bold);
+                outline: none;
+                min-height: 35px;
+
+                &.pnk-alert-btn-1 {
+                    border-radius: 0;
+                    border-right: 1px solid var(--button-border-color)
+                }
+                &:hover{
+                    background-color: var(--button-background-color-hover);
+                };
+                &:btn:disabled{
+                    background-color: var(--button-background-color-disabled);
+                }
+                &:active{
+                    -webkit-box-shadow: var(--button-box-shadow-active);
+                    box-shadow: var(--button-box-shadow-active);
+                }
+
+                &.pnk-alert-btn-dng {
+                    background-color: #f7e4e4;
+                    color: red;
+                    position: relative;
+
+                    span{
+                        &:before{
+                            content: "\f714";
+                            font-family: "Font Awesome 6 Pro";
+                            margin-right: 5px;
+                            -webkit-font-smoothing: antialiased;
+                            display: var(--fa-display, inline-block);
+                            font-style: normal;
+                            font-variant: normal;
+                            line-height: 1;
+                            text-rendering: auto;
+                            opacity: .3;
+                            font-size: 10px;
+                            position: absolute;
+                            top: 5px;    
+
+                            -webkit-animation-name: pnka-blinker;
+                            -webkit-animation-iteration-count: infinite;
+                            -webkit-animation-timing-function: cubic-bezier(.5, 0, 1, 1);
+                            -webkit-animation-duration: 1s;                  
+                        }
+                    }
+                }
+
+                &.pnk-alert-btn-safe {
+                    background-color: #e9ffe9;
+                    color: green;
+                }
+                
+                &.pnk-alert-btn-1{
+                    &.pnk-alert-btn-dng{
+                      span{
+                        &:before{right: 5px;}
+                    }       
+                }           
+            }
+
+            &.pnk-alert-btn-2{
+                &.pnk-alert-btn-dng{
+                  span{
+                    &:before{                          left: 5px;                          }             
+                }
+            }
+        }
+
+    }
+}
+
+}
+}
+
+.pnka-fade-enter-active,.pnka-fade-leave-active {
+    -webkit-transition: opacity .21s;
+    transition: opacity .21s
+}
+
+.pnka-fade-enter,.pnka-fade-leave-to {
+    opacity: 0
+}
+
+.pnka-zoom-enter-active,.pnka-zoom-leave-active {
+    -webkit-animation-duration: .21s;
+    animation-duration: .21s;
+    -webkit-animation-fill-mode: both;
+    animation-fill-mode: both;
+    -webkit-animation-name: pnka-zoom;
+    animation-name: pnka-zoom
+}
+
+.pnka-zoom-leave-active {
+    animation-direction: reverse
+}
+
+@-webkit-keyframes pnka-zoom {
+    0% {
+        opacity: 0;
+        -webkit-transform: scale3d(1.1,1.1,1.1);
+        transform: scale3d(1.1,1.1,1.1)
+    }
+
+    to {
+        opacity: 1;
+        -webkit-transform: scaleX(1);
+        transform: scaleX(1)
+    }
+}
+
+@keyframes pnka-zoom {
+    0% {
+        opacity: 0;
+        -webkit-transform: scale3d(1.1,1.1,1.1);
+        transform: scale3d(1.1,1.1,1.1)
+    }
+
+    to {
+        opacity: 1;
+        -webkit-transform: scaleX(1);
+        transform: scaleX(1)
+    }
+}
+@-webkit-keyframes pnka-blinker {
+    from { opacity: 0.1; }
+    50%{ opacity: 0.5; }
+    to { opacity: 0.1; }
+}
+

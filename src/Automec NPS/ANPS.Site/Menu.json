@@ -1,0 +1,100 @@
+[
+  {
+    "caption": "Técnico",
+    "icone": null,
+    "iniciodegrupo": false,
+    "link": "",
+    "classedeacesso": 40,
+    "permissoes": null,
+    "id": "7ff1b633-6b66-4bfe-a461-34d3c6ea6b59",
+    "subMenus": [
+      {
+        "caption": "Criador de Menu",
+        "icone": "fa-light fa-square-list",
+        "iniciodegrupo": false,
+        "link": "/tecnico/menumaker",
+        "classedeacesso": 40,
+        "permissoes": "gerenciar_menu",
+        "id": "bb660eb1-4cbf-4ff9-b9c7-fb4bb1514e50"
+      }
+    ]
+  },
+  {
+    "caption": "Master",
+    "icone": null,
+    "iniciodegrupo": false,
+    "link": null,
+    "classedeacesso": 25,
+    "permissoes": null,
+    "id": "d23a04f9-3851-43db-b3b1-20a2d58e5485",
+    "subMenus": [
+      {
+        "caption": "Clientes",
+        "icone": "fa-light fa-sitemap",
+        "iniciodegrupo": false,
+        "link": "/admin/franquias",
+        "classedeacesso": 25,
+        "permissoes": "gerenciar_clientes",
+        "id": "cadaaac0-ea52-4eee-a09d-949d63c9f274"
+      }
+    ]
+  },
+  {
+    "caption": "Administrativo",
+    "icone": null,
+    "iniciodegrupo": false,
+    "link": null,
+    "classedeacesso": 10,
+    "permissoes": null,
+    "id": "48a75b22-7bec-4860-bb5e-944c56409950",
+    "subMenus": [
+      {
+        "caption": "Usuários",
+        "icone": "fa-light fa-users",
+        "iniciodegrupo": false,
+        "link": "/admin/usuarios/",
+        "classedeacesso": 10,
+        "permissoes": "gerenciar_usuarios",
+        "id": "da4d4b46-b51d-4e66-a4dd-6f28bbca2fcc"
+      },
+      {
+        "caption": "Departamentos",
+        "icone": "fa-light fa-puzzle",
+        "iniciodegrupo": false,
+        "link": "/admin/departamentos",
+        "classedeacesso": 15,
+        "permissoes": "gerenciar_estrutura",
+        "id": "cadaaac0-ea52-4eee-a09d-949d63c9f273"
+      }
+    ]
+  },
+  {
+    "caption": "Operacional",
+    "icone": null,
+    "iniciodegrupo": false,
+    "link": null,
+    "classedeacesso": null,
+    "permissoes": null,
+    "id": "22b90e8f-2d92-44b2-869c-4d2e452aaca1",
+    "subMenus": [
+      {
+        "caption": "Pesquisas",
+        "icone": "fa-light fa-seal-question",
+        "iniciodegrupo": false,
+        "link": "/pesquisas/pesquisas",
+        "classedeacesso": 15,
+        "permissoes": "criar_pesquisa",
+        "id": "cd98fe11-d52e-4ae5-9bea-611bf3b19df1"
+      },
+      {
+        "caption": "Campanhas",
+        "icone": "fa-light fa-clipboard-question",
+        "iniciodegrupo": false,
+        "link": "/campanhas",
+        "classedeacesso": 5,
+        "permissoes": "",
+        "id": "0ade278b-5e05-46a3-9464-9e38b97f96c4"
+      }
+    ]
+  }
+]

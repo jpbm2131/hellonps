@@ -1,0 +1,79 @@
+@import "..\\Overrides\\Limitless";
+@import "..\\Overrides\\Selectize";
+@import "..\\Overrides\\Select2";
+@import "..\\Overrides\\FileInput";
+@import "..\\Overrides\\Tagify";
+@import "..\\Overrides\\JsonViewer";
+@import "..\\Overrides\\Ladda";
+@import "..\\Overrides\\IziToast";
+@import "..\\Controles\\Action-Buttons";
+@import "..\\Controles\\Modais";
+@import "..\\Controles\\Pnukee-Alert";
+
+//# GRID 
+table {
+	tr{
+		.grid-empty{
+			text-align: center;
+			i{
+				display: block;
+				font-size: 2rem;
+			}
+		}
+		td{
+			&:has(.grid-empty){
+				--table-striped-bg: var(--white);
+				pointer-events: none;
+				padding: var(--spacer) 0;
+				background-color: var(--white);
+			}
+		}
+	}
+}
+
+.modal-close{
+	cursor: pointer;
+}
+
+.disable, .disabled{
+	pointer-events: none;
+}
+
+.navbar-brand{
+	img
+	{
+		height: 30px;
+		position: absolute;
+		left: 40px;
+	}
+}
+.text-opacity{
+	color: #bfbfbf;
+}
+.middle-center{
+	display: flex;
+	flex: 1;
+	display: flex;
+	justify-content: center;
+	align-content: center;
+	height: 100%;
+	flex-wrap: wrap;
+}
+.line-h-1, .lh-1rem{
+	line-height: 1rem;
+}
+select[readonly]{
+	pointer-events: none;
+}
+.esmaecido{
+	color: var(--border-color) !important;
+}
+.maxh-100{
+	max-height: 100%;
+}
+.mh-100{
+	min-height: 100%;
+}
+.italico{
+	font-style: italic;
+}

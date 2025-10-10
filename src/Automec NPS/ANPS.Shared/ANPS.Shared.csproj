@@ -1,0 +1,24 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net9.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>disable</Nullable>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <Using Remove="Microsoft.Extensions.Logging" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Pnukee.Auth" Version="1.0.1" />
+        <PackageReference Include="Pnukee.Framework.Net.PostgreSQL" Version="1.7.0" />
+        <PackageReference Include="RavenDB.Client" Version="7.1.3" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\ANPS.Lib\ANPS.Lib.csproj" />
+    </ItemGroup>
+
+
+</Project>

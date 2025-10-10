@@ -1,0 +1,138 @@
+.avatar{
+    width: 24px;
+    height: 24px;
+    display: inline-block;
+    text-align: center;
+    border: 1px solid transparent;
+}
+.avatar-5{
+    background-color: rgb(62 159 0 / 17%);
+    border-color: #3e9f00;
+    color: #3e9f00; 
+}
+.avatar-10{
+    background-color: rgb(245 134 70 / 17%);
+    border-color: rgb(245 134 70);
+    color: rgb(245 134 70); 
+}
+.avatar-15{
+    background-color: rgb(255 0 0 / 17%);
+    border-color: red;
+    color: red;
+}
+.avatar-20{
+    background-color: rgb(128 0 128 / 17%);
+    border-color: rgb(128 0 128);
+    color: rgb(128 0 128);
+}
+.avatar-25, .avatar-30, .avatar-35{
+    background-color: rgb(95 158 160 / 17%);
+    border-color: rgb(95 158 160);
+    color: rgb(95 158 160);
+}
+.avatar-40{
+    background-color: rgb(0 0 0 / 17%);
+    border-color: black;
+    color: black;
+}
+
+.badge-ca {
+    width: 100px;
+}
+.badge-ca-5 {
+    //Operador
+    background-color: rgb(41 159 1);
+    color: white;
+}
+.badge-ca-10 {
+    //Supervisor
+    background-color: rgb(245 134 70);
+    color: white;
+}
+.badge-ca-15 {
+    //Administrador
+    background-color: var(--danger);
+    color: white;
+
+}
+.badge-ca-20 {
+    //Super
+    background-color: rgb(128 0 128);
+    color: white;
+
+}
+.badge-ca-25, .badge-ca-30, .badge-ca-35{
+    background-color: rgb(95 158 160);
+    color: white;
+}
+.badge-ca-40 {
+    //Técnico
+    background-color: black;
+    color: white;
+}
+
+#MVMain{
+    &:has(#MView_Empty.active){
+        display: flex;
+    }
+}
+#MView_Empty {
+    &>div{
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        height: 100%;
+        color: #cacaca;
+    }
+}
+.perm-list{
+
+    padding-left: 0;
+    list-style: none;
+
+    li{
+        display: flex;
+        margin-bottom: var(--spacer-1);
+
+        div:first-child{
+            min-width: 200px;
+        }
+    }
+
+    .form-check-input:disabled~.form-check-label, 
+    .form-check-input[disabled]~.form-check-label{
+        opacity: 1;
+    }
+
+}
+#GridOperadores{
+    &.bloqueado{
+        pointer-events: none;
+        tbody{
+            tr{
+                opacity: .5;
+
+                &.active{
+                    td{
+                        background-color: #ffffcc;
+                    }
+                }
+            }
+        }
+    }
+    tbody{
+
+        tr{
+            &.active{
+                opacity: 1 !important;
+                td{
+                    background-color: #ffffcc;
+                }
+            }
+        }
+    }
+}
+*:disabled{
+    color: red;
+};

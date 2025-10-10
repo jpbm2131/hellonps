@@ -1,0 +1,97 @@
+.action-buttons{
+
+	font-size: 1.25rem;
+
+	display: flex;
+	justify-content: center;
+	align-content: center;
+	align-items: stretch;
+    justify-content: flex-end;
+    
+	&.action-buttons-marked{
+		.action-button{
+			background-color: var(--gray-100);
+			margin-right: var(--spacer-1);
+			&:last-child{
+				margin-right: 0;
+			}
+		}
+	}
+
+	.action-button{
+
+		cursor: pointer;
+		width: 50px;
+		text-align: center;
+		border-radius: var(--border-radius);
+
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		
+		transition: background-color 250ms;
+		&:before{
+			transition: transform 250ms;
+		}
+		&:hover{
+
+			&:before{	
+				display: block;
+				transform: scale(1.25);
+			}
+
+			color: var(--danger);
+			//background-color: var(--gray-400);
+		}
+
+		&.disabled{
+			color: var(--disabled) !important;
+			pointer-events: none !important;
+		}
+	}
+
+	&.action-buttons-mini{
+
+		font-size: 0.85rem;
+		
+		.action-button{
+			width: 30px;
+		}
+	}
+	&.action-buttons-sz-mini{
+		font-size: 0.75rem;
+		
+		.action-button{
+			width: 28px;
+			padding: 5px;
+		}
+	}
+	&.action-buttons-sz-pequeno{
+
+		font-size: .85rem;
+		
+		.action-button{
+			width: 31px;
+			padding: 5px;
+		}
+	}
+	&.action-buttons-sz-normal{
+
+		font-size: 1rem;
+		
+		.action-button{
+			width: 30px;
+			padding: 5px;
+		}
+	}
+
+	&.action-buttons-sz-grande{
+
+		font-size: 1.3rem;
+		
+		.action-button{
+			width: 40px;
+			padding: 5px;
+		}
+	}
+}
