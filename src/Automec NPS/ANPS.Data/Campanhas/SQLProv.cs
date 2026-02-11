@@ -286,5 +286,21 @@ namespace ANPS.Data.Campanhas
                     """;
 
         }
+
+        public static ISQLProvider CalcularTotalDePaginas(SQLSelectBuilder SQLBuilder, FiltrosDeDisparos Filtros, int QuantPorPagina)
+        {
+
+            SQLBuilder.Tabela = "campanhas_disparos_envios";
+
+            if (Filtros.DisparoID > 0) SQLBuilder.AdicionarFiltro("disparoid", Comparadores.IGUAL, Filtros.DisparoID);
+            if (Filtros.CampanhaID > 0) SQLBuilder.AdicionarFiltro("campanhaid", Comparadores.IGUAL, Filtros.DisparoID);
+
+            if (Filtros.Status.Any()) SQLBuilder.AdicionarFiltro("status", Comparadores.LISTADO, Filtros.Status.ToArray());
+
+            SQLBuilder.AdicionarColunaDeContagem("Total");
+
+            return SQLBuilder;
+
+        }
     }
 }

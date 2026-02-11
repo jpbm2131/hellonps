@@ -5,7 +5,6 @@ using ANPS.Shared.DTOs.Auth;
 using ANPS.Shared.Sessao;
 using ANPS.Sistema.Sessao;
 using Pnukee.Auth;
-using Pnukee.Auth.PasswordHelper;
 using Pnukee.Framework.Net;
 using SessoesCache = ANPS.Sistema.Sessao.SessoesCache;
 
@@ -140,7 +139,8 @@ namespace ANPS.Sistema.ProcDirectors.Auth
 
                 Skeleton.AssociacaoDefinida = Associacao;
 
-            } else
+            }
+            else
             {
                 Log.Warning("O operador possui mais de uma associação");
             }

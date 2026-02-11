@@ -61,11 +61,20 @@
 
                         </div>
 
+
                         <div class="mb-2 col-4">
                             <label class="form-label mb-1" for="CmbClasseDeAcesso">Classe de acesso:</label>
                             <select class="form-select" id="CmbClasseDeAcesso" required>
                                 @Html.Raw(Model.ComboClassesOptions);
                             </select>
+                        </div>
+
+                        <div class="mb-2 col-4 mt-4">
+                            <button class="ladda-button btn btn-primary js-spin-button disabled" data-style="zoom-in" id="BtnResetarSenha">
+                                <i class="fas fa-lock me-2"></i>
+                                Resetar Senha
+                            </button>
+
                         </div>
 
                     </div>

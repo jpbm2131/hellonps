@@ -266,5 +266,12 @@ namespace ANPS.Data.Campanhas
             if (!DisparosIDs.Any()) return Task.CompletedTask;
             return BDConector.ExecutarSQLAsync(SQLProv.SetarDisparosDisparados(DisparosIDs));
         }
+
+        public async Task<int> CalcularTotalDePaginas(FiltrosDeDisparos Filtros, int QuantPorPagina)
+        {
+            var Total = await BDConector.ObterFlagAsync<long>(SQLProv.CalcularTotalDePaginas(SQLBuilder, Filtros, QuantPorPagina), 0).IgnoreCtx();
+            if (Total == 0) return 0;
+            return (int)Math.Ceiling((double)Total / QuantPorPagina);
+        }
     }
 }

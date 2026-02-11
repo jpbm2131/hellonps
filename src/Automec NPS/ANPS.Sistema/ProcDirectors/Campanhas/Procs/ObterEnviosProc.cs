@@ -18,6 +18,7 @@ namespace ANPS.Sistema.ProcDirectors.Campanhas
         internal class SkeletonObj : SkeletonBase
         {
             public EnvioReg[] Envios { get; set; }
+            public int TotalPaginas { get; set; }
         }
 
         public ObterEnviosProc(Sistema Sistema, int ClienteID, FiltrosDeDisparos Filtros, int Pagina, int QuantPorPagina = 30) : base(Sistema, new SkeletonObj())
@@ -43,6 +44,7 @@ namespace ANPS.Sistema.ProcDirectors.Campanhas
 
             Ret.Adicionar("Paginacao", new
             {
+                Paginas = Skeleton.TotalPaginas,
                 Paginado = _Pagina > 0,
                 Pagina = _Pagina > 0 ? _Pagina : 1,
                 QuantPorPagina = _Pagina > 0 ? _QuantPorPagina : int.MaxValue
@@ -101,6 +103,14 @@ namespace ANPS.Sistema.ProcDirectors.Campanhas
             if (RetD == 0 || RetD != _ClienteID) SetErro(new NotFoundException("Campanha não encontrada"));
 
 
+        }
+
+        public async Task ObterTotalDePaginas()
+        {
+            if (!Skeleton.EhValido) return;
+            if (!Skeleton.Envios.Any()) return;
+
+            Skeleton.TotalPaginas = await DServices.Campanhas.CalcularTotalDePaginas(_Filtros, _QuantPorPagina).IgnoreCtx();
         }
     }
 

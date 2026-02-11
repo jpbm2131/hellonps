@@ -3,6 +3,7 @@ using System.Security.Cryptography.X509Certificates;
 using ANPS.Data;
 using ANPS.Lib.Adapters;
 using ANPS.Lib.JsonConverters;
+using ANPS.Lib.Loggers;
 using ANPS.Shared.Conectores;
 using ANPS.Sistema.Configs;
 using Microsoft.Extensions.DependencyInjection;
@@ -81,11 +82,17 @@ namespace ANPS.Sistema.Extensions
 
                 var RavenDBConfigs = Bld.GetRequiredService<Configs.Configs>().Conexoes.RavenDB;
 
+                if (!File.Exists(RavenDBConfigs.Certificado))
+                {
+                    throw Log.Logger.ToErrorException(new InvalidOperationException("O Certificado do Raven não existe"));
+                }
+
                 try
                 {
 
                     return new DocumentStore()
                     {
+
 
                         Urls = [RavenDBConfigs.EndPoint],
 
@@ -125,7 +132,7 @@ namespace ANPS.Sistema.Extensions
                             }
                         },
                         Database = RavenDBConfigs.DBNome,
-                        Certificate = X509CertificateLoader.LoadPkcs12FromFile(RavenDBConfigs.Certificado, RavenDBConfigs.CertificadoPwd)
+                        Certificate = X509CertificateLoader.LoadPkcs12FromFile(RavenDBConfigs.Certificado, RavenDBConfigs.CertificadoPwd, X509KeyStorageFlags.MachineKeySet)
 
                     }.Initialize();
 
@@ -158,6 +165,10 @@ namespace ANPS.Sistema.Extensions
         }
         public static void AddSistema(this IServiceCollection Services)
         {
+            Services.AddHttpClient("").ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler
+            {
+                ServerCertificateCustomValidationCallback = (Sender, Cert, Chain, SslPolicyErrors) => true
+            });
 
             Services.AddSingleton<Configs.Configs>();
             Services.AddDataServices();

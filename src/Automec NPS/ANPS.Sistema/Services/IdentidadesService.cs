@@ -69,4 +69,10 @@ public class IdentidadesService : ServiceBase
         var Director = new AlterarUsuarioDirector(Sistema);
         return Director.AlterarUsuario(UsuarioData, SessaoOperadorID, SessaoClasseDeAcesso);
     }
+
+    public Task<RetornoDeOperacao<ResultSet>> ResetSenha(int OperadorID, int SolicitanteID, int ClienteID)
+    {
+        var Director = new ResetSenhaDirector(Sistema);
+        return Director.ResetSenha(OperadorID, SolicitanteID, ClienteID);
+    }
 }

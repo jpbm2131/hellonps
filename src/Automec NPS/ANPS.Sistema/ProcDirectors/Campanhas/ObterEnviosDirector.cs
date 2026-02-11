@@ -29,6 +29,7 @@ namespace ANPS.Sistema.ProcDirectors.Campanhas
 
             await Proc.ValidarCliente().IgnoreCtx();
             await Proc.ObterRegistros().IgnoreCtx();
+            await Proc.ObterTotalDePaginas().IgnoreCtx();
             Proc.GerarLinks();
 
             // ReSharper disable once MethodHasAsyncOverload

@@ -110,11 +110,12 @@ const NPSControl = function (JSCore, $) {
             const $Container = $(RefElement).closest('.js-nps-etapa');
             const $Btn = $('.js-btn-nps-flow-go', $Container);
 
-            if (!$Btn[0].dataset.requerido) return;
+            if (!$Btn[0].dataset.requerido) {
+                $Btn.removeClass('disabled');
+                return;
+            }
 
             $Btn.toggleClass('disabled', !UnLock);
-
-
 
         },
         RegistrarResposta: ($EtapaContainer) => {

@@ -105,7 +105,7 @@ public static class SetupExtensions
     }
     public static void SetConfigs(this IHostApplicationBuilder Builder, string SettingsPrefix, ILogger Logger)
     {
-
+        return;
 #if !DEBUG
         const string APP_SETTINGS_PATH = "appsettings.json";
         var TempAPPSettingsPath = Path.Combine("Configs", SettingsPrefix + "-appsettings.json");
@@ -145,14 +145,16 @@ public static class SetupExtensions
                 var FullKey = string.IsNullOrEmpty(ParentKey) ? Kvp.Key : $"{ParentKey}__{Kvp.Key}";
                 SubistituirComEnv(SettingsPrefix, Kvp.Value, Logger, FullKey, Obj, Kvp.Key);
             }
-        } else if (Node is JsonArray JArray)
+        }
+        else if (Node is JsonArray JArray)
         {
             for (var i = 0; i < JArray.Count; i++)
             {
                 var FullKey = $"{ParentKey}__{i}";
                 SubistituirComEnv(SettingsPrefix, JArray[i], Logger, FullKey, JArray, i.ToString());
             }
-        } else
+        }
+        else
         {
             // Prioridade: {ServicePrefix}__Key > Key
             var EnvKeyService = $"{SettingsPrefix}__{ParentKey}";
@@ -168,7 +170,8 @@ public static class SetupExtensions
             if (Parent is JsonObject ObjParent && KeyOuIndex != null)
             {
                 ObjParent[KeyOuIndex] = EnvValue;
-            } else if (Parent is JsonArray JArrayParent && int.TryParse(KeyOuIndex, out var Idx))
+            }
+            else if (Parent is JsonArray JArrayParent && int.TryParse(KeyOuIndex, out var Idx))
             {
                 JArrayParent[Idx] = InferTipoJson(EnvValue);
             }

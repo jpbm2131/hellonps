@@ -91,7 +91,28 @@
 
                     </table>
                 </div>
-                <div class="modal-footer">
+                <div class="modal-footer py-2 d-flex justify-content-between">
+                    <div>
+                        <div id="Paginador">
+                            <div class="pagination d-flex align-items-center">
+                                <div class="page-item disabled">
+                                    <a href="#" class="page-link rounded-pill px-0" id="PageDown">
+                                        <i class="ph-caret-left"></i>
+                                    </a>
+                                </div>
+                                <div class="d-flex align-items-center px-3">
+                                    <input type="text" class="form-control form-control text-center" value="1" size="2" id="PaginadorFld">
+                                    <span class="mx-2">de</span>
+                                    <a href="#" id="PaginaMax">1</a>
+                                </div>
+                                <div class="page-item">
+                                    <a href="#" class="page-link rounded-pill px-0" id="PageUp">
+                                        <i class="ph-caret-right"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                     <button class="btn btn-light btn-sm" data-bs-dismiss="modal">Fechar</button>
                 </div>
 

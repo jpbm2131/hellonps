@@ -51,6 +51,7 @@ const UserFormControl = function (JSCore, $, MTR) {
             $('#TxtEmail').on('blur', Me.OnUsernameAlterado);
             $('#chkBloqueado').on('change', Me.OnBloqueado);
             $('#LnkCancelForm').on('click', Me.OnCancelTipo);
+            $('#BtnResetarSenha').on('click', Me.IniciarResetSenha);
         },
         OnEvento: (Evento, Ctx) => {
             switch (Evento.toLowerCase()) {
@@ -251,12 +252,14 @@ const UserFormControl = function (JSCore, $, MTR) {
                     $('#BtnSalvar>.ladda-label').text('Concluir cadastro').parent()[0].dataset.action = 'Salvar';
                     $('#FormFooter>.js-editing').removeClass('d-none');
                     $('#FormFooter>.js-viewing').addClass('d-none');
+                    $('#BtnResetarSenha').addClass('d-none');
                     setTimeout(() => { $('#TxtNome')[0].focus() }, $('#TxtNome').is(':visible') ? 300 : 1100);
                     break;
                 case (ENUM_UITIPO.EDICAO):
                     $('#BtnSalvar>.ladda-label').text('Salvar alterações').parent()[0].dataset.action = 'Salvar';
                     $('#FormFooter>.js-editing').removeClass('d-none');
                     $('#FormFooter>.js-viewing').addClass('d-none');
+                    $('#BtnResetarSenha').removeClass('disabled d-none');
                     setTimeout(() => {
                         const El = $('#TxtNome')[0];
                         El.focus();
@@ -267,10 +270,12 @@ const UserFormControl = function (JSCore, $, MTR) {
                     $('#BtnSalvar>.ladda-label').text('Alterar cadastro').parent()[0].dataset.action = 'Editar';
                     $('#FormFooter>.js-editing').addClass('d-none');
                     $('#FormFooter>.js-viewing').removeClass('d-none');
+                    $('#BtnResetarSenha').addClass('disabled');
                     break;
                 case (ENUM_UITIPO.IDLE):
                     $('#FormFooter>.js-editing').addClass('d-none');
                     $('#FormFooter>.js-viewing').removeClass('d-none');
+                    $('#BtnResetarSenha').addClass('disabled');
                     break;
             }
 
@@ -353,6 +358,42 @@ const UserFormControl = function (JSCore, $, MTR) {
 
             const Bloqueado = Estado.valor === ENUM_UITIPO.VISUALIZANDO || Estado.valor === ENUM_UITIPO.IDLE;
             $('#MView_Form input, #MView_Form select').prop('disabled', Bloqueado);
+
+        },
+        IniciarResetSenha: async (e) => {
+
+            const Confirmado = await JSCore.Popup.ConfirmAsync("Deseja realmente resetar a senha do usuário", "Reset de Senha", 1);
+            if (!Confirmado.Confirmado) {
+                JSCore.Utils.LaddaStop('#BtnResetarSenha');
+                return;
+            };
+
+
+            const EndPoint = JSCore.API.MapEndPoint(`/v1/identidades/usuario/${_Priv.CurOperadorID}/senha/reset`);
+
+            JSCore.API.Get(EndPoint,
+                _Token,
+                () => {
+                    return {
+                        Btn: e.currentTarget,
+                        //Locker: JSCore.Lock(Seletor,Mensagem,Horizontal,IconSz,Options),
+
+                    }
+                },
+                (Sucesso, Dados, ExData) => {
+
+                    ExData.Btn.spin.stop();
+                    //ExData.Locker.UnLock();
+
+                    if (!Sucesso) {
+                        JSCore.Popup.Toast.Erro(JSCore.API.TryGetError(Dados), 'Erro Ocorrido');
+                        return;
+                    }
+
+                    if (Dados.payload) Dados = Dados.payload;
+                    JSCore.Popup.Toast.Sucesso('O reset da senha foi feito. As intruções foram enviadas ao e-mail do usuário');
+
+                });
 
         }
 

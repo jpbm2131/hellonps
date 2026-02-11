@@ -39,7 +39,8 @@ namespace ANPS.API.Controllers
                 return await ResponseOk(ModelFact.ObterModelMap(true));
 
 
-            } catch (Exception Ex)
+            }
+            catch (Exception Ex)
             {
                 NotificarException(Ex);
                 throw;
@@ -66,7 +67,8 @@ namespace ANPS.API.Controllers
                 return await ResponseOk(ModelFact.ObterModelMap());
 
 
-            } catch (Exception Ex)
+            }
+            catch (Exception Ex)
             {
                 NotificarException(Ex);
                 throw;
@@ -95,7 +97,8 @@ namespace ANPS.API.Controllers
                 return await ResponseCriado(ModelFact.ObterModelMap());
 
 
-            } catch (Exception Ex)
+            }
+            catch (Exception Ex)
             {
                 NotificarException(Ex);
                 throw;
@@ -124,7 +127,8 @@ namespace ANPS.API.Controllers
                 return await ResponseCriado(ModelFact.ObterModelMap());
 
 
-            } catch (Exception Ex)
+            }
+            catch (Exception Ex)
             {
                 NotificarException(Ex);
                 throw;
@@ -152,12 +156,39 @@ namespace ANPS.API.Controllers
                 return await ResponseOk(ModelFact.ObterModelMap(true));
 
 
-            } catch (Exception Ex)
+            }
+            catch (Exception Ex)
             {
                 NotificarException(Ex);
                 throw;
             }
 
         }
+
+        [HttpGet]
+        [Route("usuario/{UsuarioID:int}/senha/reset")]
+        [SwaggerOperation(Tags = ["Identidades"])]
+        [ResponseCodes<IProtocolo<Done>>(200, 400, 401)]
+        public async Task<IProtocolo<Done>> ResetSenha([FromRoute] int UsuarioID)
+        {
+
+            if (!GarantirSessao<Done>(out var ExRet)) return await ExRet;
+
+            try
+            {
+                var Ret = await Sistema.Services.Identidades.ResetSenha(UsuarioID, Sessao.Operador.RegistroID, Sessao.ClienteID);
+                if (!Ret) return await ResponseErro<Done>(Ret.Exception);
+
+                return await ResponseOk(new Done());
+
+            }
+            catch (Exception Ex)
+            {
+                NotificarException(Ex);
+                throw;
+            }
+
+        }
+
     }
 }

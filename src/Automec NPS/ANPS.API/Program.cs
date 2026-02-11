@@ -1,12 +1,10 @@
-
+Ôªø
 using System.Diagnostics;
 using System.Globalization;
 using System.Reflection;
 using System.Text;
 using ANPS.API;
 using ANPS.Lib.Extensoes;
-using ANPS.Lib.Loggers;
-using ANPS.Lib.Middlewares;
 using ANPS.Sistema.Extensions;
 using Pnukee.Auth;
 using Serilog;
@@ -26,8 +24,8 @@ try
     Builder.SetConfigs("AM-NPS-API", Log.Logger);
     Builder.AddSerilog();
 
-    Log.Information("Iniciando a aplicaÁ„o");
-    Log.Information("Vers„o: {Versao}", FileVersionInfo.GetVersionInfo(Assembly.GetEntryAssembly().Location).FileVersion.ToString());
+    Log.Information("Iniciando a aplica√ß√£o");
+    Log.Information("Vers√£o: {Versao}", FileVersionInfo.GetVersionInfo(Assembly.GetEntryAssembly().Location).FileVersion.ToString());
     Log.Information("APP Assembly: {Nome}", Assembly.GetExecutingAssembly().GetName().Name);
 
     Builder.AddTokenAuth();
@@ -39,17 +37,9 @@ try
     Builder.Services.AddAppControllers();
     Builder.Services.AddSwagger();
 
-
     var APP = Builder.Build();
 
     APP.UseRequestLogResumo();
-
-    if (!string.IsNullOrEmpty(APP.Configuration.GetValue<string>("Cors")))
-    {
-        var Cors = APP.Configuration.GetValue<string>("Cors");
-        Log.Logger.AddVar("Cors", Cors).Warning("Liberando CORS para os domÌnios");
-        APP.UseMiddleware<NoCorsMiddleware>(Cors);
-    }
 
     APP.UseRouting();
     APP.MapControllers();
@@ -64,7 +54,7 @@ try
 
     APP.MapGet($"/{Constants.SWAGGER_TECH_ENDPOINT}", [SwaggerIgnore()] (HttpContext Http) =>
     {
-        Log.Warning("Solicitada o swagger no modo TÈcnico");
+        Log.Warning("Solicitada o swagger no modo T√©cnico");
         Http.Response.Cookies.Append(ANPS.Lib.Constants.SWAGGER_TECH_COOKIE, "true", new CookieOptions()
         {
             HttpOnly = true
@@ -74,14 +64,17 @@ try
 
     });
 
+
+    Log.Information("Aplica√ß√£o pronta");
     APP.Run();
-
-} catch (Exception Ex)
+}
+catch (Exception Ex)
 {
-    Log.Fatal(Ex, "A aplicaÁ„o terminou inesperadamente");
-
-} finally
+    Log.Fatal(Ex, "A aplica√ß√£o terminou inesperadamente");
+}
+finally
 {
+    Log.Information("Aplica√ß√£o finalizada");
     Log.CloseAndFlush();
 }
 

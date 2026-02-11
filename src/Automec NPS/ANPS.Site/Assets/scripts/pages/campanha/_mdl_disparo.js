@@ -5,6 +5,7 @@ const MdlDisparoControl = function (JSCore, $) {
 
     //const _Templates = window.Templates.MdlDisparos;
     const _Token = JSCore.API.Token;
+    let _CurrentModalID = 0;
 
     const Me = {
         Init: () => {
@@ -13,10 +14,16 @@ const MdlDisparoControl = function (JSCore, $) {
         BindEvents: () => {
             $('#TblDisparos tbody>tr').on('click', Me.AbrirModalDisparo);
             $('#TblEnvio tbody>tr>a').on('click', Me.OnActionClick);
+            $('#PaginaMax').on('click', (e) => { e.preventDefault(); Me.Paginar(e.currentTarget.innerText) });
+            $('#PageDown').on('click', (e) => { e.preventDefault(); Me.Paginar(e.currentTarget.parentElement.dataset.pagina) });
+            $('#PageUp').on('click', (e) => { e.preventDefault(); Me.Paginar(e.currentTarget.parentElement.dataset.pagina) });
+            $('#PaginadorFld').on('keyup', Me.GotoPage);
         },
         AbrirModalDisparo: (e) => {
 
             const ID = e.currentTarget.dataset.disparoId;
+            _CurrentModalID = ID;
+
             JSCore.Popup.Modal.Show('#MldDisparo', false, () => {
                 Me.CarregarDisparo(ID, 1);
             });
@@ -50,8 +57,24 @@ const MdlDisparoControl = function (JSCore, $) {
                     delete $Tbl[0].dataset.fullData;
                     $Tbl[0].dataset.pagina = Dados.paginacao.pagina;
                     Me.ExibirDadosNaTabela(Dados.envios);
+                    Me.ExibirPaginador(Dados.paginacao);
                 }
             );
+
+        },
+        ExibirPaginador: (Paginacao) => {
+
+            if (Paginacao.paginas <= 1) {
+                $('#Paginador').hide();
+                return;
+            }
+
+            $('#PageDown').parent().toggleClass('disabled', Paginacao.pagina <= 1)[0].dataset.pagina = Paginacao.pagina - 1;
+            $('#PageUp').parent().toggleClass('disabled', Paginacao.pagina >= Paginacao.paginas)[0].dataset.pagina = Paginacao.pagina + 1;
+
+            $('#Paginador').show();
+            $('#PaginadorFld').val(Paginacao.pagina);
+            $('#PaginaMax').text(Paginacao.paginas);
 
         },
         ExibirDadosNaTabela: (Envios) => {
@@ -106,6 +129,29 @@ const MdlDisparoControl = function (JSCore, $) {
                     });
                     break;
             }
+
+        },
+        Paginar: (Pagina) => {
+
+            const ID = _CurrentModalID;
+            Me.CarregarDisparo(ID, Pagina);
+        },
+        GotoPage: (e) => {
+
+            if (e.keyCode !== 13) return;
+            if (!/^\d(\d{1,})?$/.test(e.currentTarget.value)) return;
+
+            let Pagina = parseInt(e.currentTarget.value);
+            if (Pagina > parseInt($('#PaginaMax').text())) {
+                e.currentTarget.value = $('#PaginaMax').text();
+                Pagina = e.currentTarget.value;
+            }
+
+            if (Pagina < 1) Pagina = 1;
+
+            const ID = _CurrentModalID;
+            Me.CarregarDisparo(ID, Pagina);
+
 
         }
         //OnEvento: (Evento, Ctx) => {
